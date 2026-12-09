@@ -20,10 +20,34 @@
   .card .d { color: var(--color-fg-muted); line-height: 1.5; font-size: 14px; }
   .card .go { margin-top: auto; padding-top: 8px; font-weight: 500; color: var(--fv-c0); }
   .foot { margin-top: 40px; font-size: 13px; color: var(--color-fg-muted); line-height: 1.5; }
+  .home-top { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+  .fv-tema { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
+  .fv-tema:hover { color: var(--color-fg); border-color: var(--color-fg-muted); }
+  .fv-tema:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .fv-tema-sw { position: relative; flex: none; width: 30px; height: 16px; border-radius: 999px; background: var(--color-border-line); }
+  .fv-tema-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-fg); transition: transform .18s ease; }
+  .fv-tema[aria-pressed="true"] .fv-tema-sw::after { transform: translateX(14px); }
+  .fv-tema[aria-pressed="false"] .fv-tema-txt:first-child, .fv-tema[aria-pressed="true"] .fv-tema-txt:last-child { color: var(--color-fg); font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .fv-tema-sw::after, .card { transition: none; } }
+  .fv.fv-tema-claro, .fv.fv-tema-escuro { background: var(--color-bg); color: var(--color-fg); }
+  .fv.fv-tema-claro {
+    color-scheme: light;
+    --color-bg: #f8f9fa; --color-panel: #ffffff; --color-fg: #162238; --color-fg-muted: #4a5568; --color-border-line: #e2e5eb; --fv-c0: #202d4b;
+  }
+  .fv.fv-tema-escuro {
+    color-scheme: dark;
+    --color-bg: #0d1624; --color-panel: #141d32; --color-fg: #f0f1f2; --color-fg-muted: #8a93a8; --color-border-line: #2a3550; --fv-c0: #b9c6ec;
+  }
 </style>
+<script>
+  // Evita um clarão branco antes de o tema escuro (padrão) ser aplicado
+  (function () { var t = null; try { t = localStorage.getItem('fv-tema'); } catch (e) {}
+    document.documentElement.style.background = t === 'claro' ? '#f8f9fa' : '#0d1624'; })();
+</script>
 </head>
 <body>
-<main class="home fv">
+<main class="home fv" data-tema-padrao="escuro">
+  <div class="home-top"><button type="button" class="fv-tema" id="fv-tema" aria-pressed="true" aria-label="Mudar para modo claro" title="Modo claro / escuro"><span class="fv-tema-txt">Claro</span><span class="fv-tema-sw" aria-hidden="true"></span><span class="fv-tema-txt">Escuro</span></button></div>
   <h1>Projeto Fotovoltaico da Fundação (Restelo)</h1>
   <p class="sub">Estudo de viabilidade V03 da instalação fotovoltaica de 130,2 kWp na sede da Fundação, com base na Proposta Greenvolt V2 e na minuta de Contrato de Membro Produtor.</p>
   <div class="cards">
@@ -42,5 +66,6 @@
   </div>
   <p class="foot">Análise de referência; não substitui proposta vinculativa, projeto elétrico ou parecer jurídico.</p>
 </main>
+<script src="comum/tema.js"></script>
 </body>
 </html>

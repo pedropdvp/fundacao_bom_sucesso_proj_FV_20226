@@ -23,6 +23,8 @@
   }
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
+  // data-tema-padrao="escuro" no .fv define o modo usado enquanto o visitante não escolher outro
+  if (saved !== 'claro' && saved !== 'escuro') saved = root.getAttribute('data-tema-padrao');
   if (saved === 'claro' || saved === 'escuro') apply(saved); else sync();
   setTimeout(sync, 600);
   btn.addEventListener('pointerenter', sync);
