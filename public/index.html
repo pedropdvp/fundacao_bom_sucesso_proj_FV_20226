@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23162238%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23d9a441%22/%3E%3C/svg%3E">
+<title>Projeto Fotovoltaico da Fundação (Restelo) — Dashboards V03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="comum/base.css">
+<style>
+  .home { max-width: 960px; margin: 0 auto; padding: 56px clamp(16px, 4vw, 40px) 64px; }
+  .home h1 { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--color-fg); }
+  .home .sub { color: var(--color-fg-muted); margin: 0 0 32px; max-width: 64ch; line-height: 1.5; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--color-border-line); border-radius: 12px; background: var(--color-panel); color: var(--color-fg); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--fv-c0); transform: translateY(-2px); }
+  .card .k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-fg-muted); }
+  .card .t { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 600; }
+  .card .d { color: var(--color-fg-muted); line-height: 1.5; font-size: 14px; }
+  .card .go { margin-top: auto; padding-top: 8px; font-weight: 500; color: var(--fv-c0); }
+  .foot { margin-top: 40px; font-size: 13px; color: var(--color-fg-muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<main class="home fv">
+  <h1>Projeto Fotovoltaico da Fundação (Restelo)</h1>
+  <p class="sub">Estudo de viabilidade V03 da instalação fotovoltaica de 130,2 kWp na sede da Fundação, com base na Proposta Greenvolt V2 e na minuta de Contrato de Membro Produtor.</p>
+  <div class="cards">
+    <a class="card" href="excel/">
+      <span class="k">Dashboard 1</span>
+      <span class="t">Modelo Excel a 25 anos</span>
+      <span class="d">Todas as sheets do modelo: resumo, premissas, cenários da Fundação e do investidor, tarifas, verificação da proposta, opção de compra, análise do contrato e diligência.</span>
+      <span class="go">Abrir →</span>
+    </a>
+    <a class="card" href="relatorio/">
+      <span class="k">Dashboard 2</span>
+      <span class="t">Relatório de viabilidade V03</span>
+      <span class="d">O relatório capítulo a capítulo, com as tabelas, gráficos interativos, o mind map dos pressupostos e os anexos A a G.</span>
+      <span class="go">Abrir →</span>
+    </a>
+  </div>
+  <p class="foot">Análise de referência; não substitui proposta vinculativa, projeto elétrico ou parecer jurídico.</p>
+</main>
+</body>
+</html>

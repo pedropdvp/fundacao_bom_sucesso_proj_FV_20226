@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23162238%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23d9a441%22/%3E%3C/svg%3E">
+<title>Relatório de viabilidade V03 — Projeto Fotovoltaico da Fundação (Restelo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../comum/base.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="extra.css">
+<script>
+  window.DASH_DATASETS = {
+    tabelas: 'data/tabelas.json',
+    texto: 'data/texto.json',
+    cf_investidor: 'data/cf_investidor.json',
+    mindmap: 'data/mindmap.json'
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="../comum/dash.js"></script>
+</head>
+<body class="dash-page">
+<a class="dash-back" href="../">← Todos os dashboards</a>
+<div class="fv fv-docw" lang="pt-PT">
+<header class="fv-head fv-dhead" id="topo"><div><h1>Relatório de viabilidade V03 — Fotovoltaico da Fundação (Restelo)</h1><p class="fv-sub">Relatório «Revisão documentação Greenvolt V03» (Proposta Greenvolt V2 e Contrato de Membro Produtor), capítulo a capítulo, com as tabelas em dados, gráficos interativos e o mind map dos pressupostos.</p></div><span class="fv-acts"><button type="button" class="fv-tema" id="fv-tema" aria-pressed="false" aria-label="Mudar para modo escuro" title="Modo claro / escuro"><span class="fv-tema-txt">Claro</span><span class="fv-tema-sw" aria-hidden="true"></span><span class="fv-tema-txt">Escuro</span></button><a class="fv-btn" id="btn-excel" href="../excel/">Dashboard do Excel →</a></span></header>
+<div class="fv-layout">
+<nav class="fv-nav" id="indice" aria-label="Capítulos do relatório"><a class="fv-nav-i" href="#inicio" data-tab="inicio" aria-selected="true"><span class="fv-nav-n">◎</span><span>Início</span></a><a class="fv-nav-i" href="#cap1" data-tab="cap1" aria-selected="false"><span class="fv-nav-n">1</span><span>Síntese Executiva</span></a><a class="fv-nav-i" href="#cap2" data-tab="cap2" aria-selected="false"><span class="fv-nav-n">2</span><span>Âmbito, fontes e limitações</span></a><a class="fv-nav-i" href="#cap3" data-tab="cap3" aria-selected="false"><span class="fv-nav-n">3</span><span>Pressupostos técnicos, energéticos e financeiros</span></a><a class="fv-nav-i" href="#cap4" data-tab="cap4" aria-selected="false"><span class="fv-nav-n">4</span><span>Validação dos dados e balanço energético</span></a><a class="fv-nav-i" href="#cap5" data-tab="cap5" aria-selected="false"><span class="fv-nav-n">5</span><span>Atualização da proposta Greenvolt V2 — verificação e incongruências</span></a><a class="fv-nav-i" href="#cap6" data-tab="cap6" aria-selected="false"><span class="fv-nav-n">6</span><span>Análise técnica da instalação e da produção</span></a><a class="fv-nav-i" href="#cap7" data-tab="cap7" aria-selected="false"><span class="fv-nav-n">7</span><span>Tarifas: o que pode acontecer ao longo dos 25 anos?</span></a><a class="fv-nav-i" href="#cap8" data-tab="cap8" aria-selected="false"><span class="fv-nav-n">8</span><span>Projeção financeira: Greenvolt versus Fundação</span></a><a class="fv-nav-i" href="#cap9" data-tab="cap9" aria-selected="false"><span class="fv-nav-n">9</span><span>Enquadramento jurídico: ACC ou CER?</span></a><a class="fv-nav-i" href="#cap10" data-tab="cap10" aria-selected="false"><span class="fv-nav-n">10</span><span>Efeito da alteração legislativa de 2026: isenção de CIEG</span></a><a class="fv-nav-i" href="#cap11" data-tab="cap11" aria-selected="false"><span class="fv-nav-n">11</span><span>Validação ambiental: 51 toneladas de CO₂ e 2276 árvores</span></a><a class="fv-nav-i" href="#cap12" data-tab="cap12" aria-selected="false"><span class="fv-nav-n">12</span><span>Análise do Contrato «Contrato_​Produtor_​Fundação_​Nossa_​Senhora_​Bom_​Sucesso.pdf»</span></a><a class="fv-nav-i" href="#cap13" data-tab="cap13" aria-selected="false"><span class="fv-nav-n">13</span><span>Recomendações contratuais para negociação com a Greenvolt</span></a><a class="fv-nav-i" href="#cap14" data-tab="cap14" aria-selected="false"><span class="fv-nav-n">14</span><span>Plano para uma análise detalhada do projeto</span></a><a class="fv-nav-i" href="#cap15" data-tab="cap15" aria-selected="false"><span class="fv-nav-n">15</span><span>Questões a esclarecer antes de decisão</span></a><a class="fv-nav-i" href="#cap16" data-tab="cap16" aria-selected="false"><span class="fv-nav-n">16</span><span>Conclusões</span></a><a class="fv-nav-i" href="#mindmap" data-tab="mindmap" aria-selected="false"><span class="fv-nav-n">17</span><span>Mind Map — Pressupostos do Projeto</span></a><a class="fv-nav-i" href="#anexoa" data-tab="anexoa" aria-selected="false"><span class="fv-nav-n">A</span><span>Tabela anual do modelo (estrutura da Proposta V2)</span></a><a class="fv-nav-i" href="#anexob" data-tab="anexob" aria-selected="false"><span class="fv-nav-n">B</span><span>Enquadramento legal e referências oficiais</span></a><a class="fv-nav-i" href="#anexoc" data-tab="anexoc" aria-selected="false"><span class="fv-nav-n">C</span><span>Normas técnicas a considerar no projeto de engenharia</span></a><a class="fv-nav-i" href="#anexod" data-tab="anexod" aria-selected="false"><span class="fv-nav-n">D</span><span>Fórmulas financeiras e definições</span></a><a class="fv-nav-i" href="#anexoe" data-tab="anexoe" aria-selected="false"><span class="fv-nav-n">E</span><span>Bibliografia</span></a><a class="fv-nav-i" href="#anexof" data-tab="anexof" aria-selected="false"><span class="fv-nav-n">F</span><span>Fontes oficiais e legislação analisada</span></a><a class="fv-nav-i" href="#anexog" data-tab="anexog" aria-selected="false"><span class="fv-nav-n">G</span><span>Glossário de Siglas e Acrónimos</span></a><a class="fv-nav-i fv-nav-x" href="../excel/"><span class="fv-nav-n">→</span><span>Dashboard do Excel V03</span></a></nav>
+<main class="fv-main">
+<section class="fv-sec" id="inicio"><div class="fv-cover"><p class="fv-eyebrow">Estudo de viabilidade · Relatório V03</p><h2 class="fv-cover-t">Projeto Fotovoltaico — Fundação, Restelo (Lisboa)</h2><p class="fv-cover-s">Análise técnica, económica, financeira e jurídico-regulatória a 25 anos</p><div class="fv-txt fv-cover-txt" data-draw="txt" data-sec="capa" data-from="1" data-to="20" data-source="texto">—</div><div class="fv-cover-a"><a class="fv-btn" href="../excel/">Abrir o dashboard do Excel V03 →</a><a class="fv-btn fv-btn-alt" href="#mindmap" data-tab="mindmap">Mind map dos pressupostos →</a></div></div><h3 class="fv-h2">Indicadores-chave do relatório</h3><div class="fv-kpis" id="kpis-inicio"><div class="fv-card"><div class="fv-kpi-l">Potência DC instalada</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-1">—</div><div class="fv-kpi-c">210 × 620 Wp (CP4.1); o resumo arredonda para 130 kWp</div></div><div class="fv-card"><div class="fv-kpi-l">Potência nominal (AC)</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-2">—</div><div class="fv-kpi-c">Rácio DC/AC de 1,20</div></div><div class="fv-card"><div class="fv-kpi-l">Produção anual estimada</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-3">—</div><div class="fv-kpi-c">Proposta V2; Anexo IV do Contrato em branco</div></div><div class="fv-card"><div class="fv-kpi-l">Rendimento específico</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-4">—</div><div class="fv-kpi-c">A demonstrar por PVGIS/PVsyst</div></div><div class="fv-card"><div class="fv-kpi-l">Consumo total da Fundação</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-5">—</div><div class="fv-kpi-c">Errata ao V02 (não é produção)</div></div><div class="fv-card"><div class="fv-kpi-l">Autoconsumo da UPAC</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-6">—</div><div class="fv-kpi-c">Autonomia de 58,72% face à rede</div></div><div class="fv-card"><div class="fv-kpi-l">Excedente cedido ao Promotor</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-7">—</div><div class="fv-kpi-c">72,1% da produção (CG5)</div></div><div class="fv-card"><div class="fv-kpi-l">Poupança da Fundação no ano 1</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-8">—</div><div class="fv-kpi-c">Autoconsumo + energia da comunidade</div></div><div class="fv-card"><div class="fv-kpi-l">Poupança acumulada em 25 anos</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-9">—</div><div class="fv-kpi-c">Pressupostos da proposta; VAL 58.100,68 €</div></div><div class="fv-card"><div class="fv-kpi-l">TIR do investidor (proxy)</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-10">—</div><div class="fv-kpi-c">CAPEX hipotético 144.200 €; VAL −846,66 €</div></div><div class="fv-card"><div class="fv-kpi-l">Cláusulas contratuais de risco alto</div><div class="fv-kpi-v fv-kpi-sm" data-draw="cell" data-source="tabelas" data-field="c1" data-where="id=t1-11">—</div><div class="fv-kpi-c">Capítulo 12</div></div></div><h3 class="fv-h2">Capítulos</h3><div class="fv-chaps"><a class="fv-card fv-chap" href="#cap1" data-tab="cap1"><span class="fv-chap-n">Capítulo 1</span><span class="fv-chap-t">Síntese Executiva</span></a><a class="fv-card fv-chap" href="#cap2" data-tab="cap2"><span class="fv-chap-n">Capítulo 2</span><span class="fv-chap-t">Âmbito, fontes e limitações</span></a><a class="fv-card fv-chap" href="#cap3" data-tab="cap3"><span class="fv-chap-n">Capítulo 3</span><span class="fv-chap-t">Pressupostos técnicos, energéticos e financeiros</span></a><a class="fv-card fv-chap" href="#cap4" data-tab="cap4"><span class="fv-chap-n">Capítulo 4</span><span class="fv-chap-t">Validação dos dados e balanço energético</span></a><a class="fv-card fv-chap" href="#cap5" data-tab="cap5"><span class="fv-chap-n">Capítulo 5</span><span class="fv-chap-t">Atualização da proposta Greenvolt V2 — verificação e incongruências</span></a><a class="fv-card fv-chap" href="#cap6" data-tab="cap6"><span class="fv-chap-n">Capítulo 6</span><span class="fv-chap-t">Análise técnica da instalação e da produção</span></a><a class="fv-card fv-chap" href="#cap7" data-tab="cap7"><span class="fv-chap-n">Capítulo 7</span><span class="fv-chap-t">Tarifas: o que pode acontecer ao longo dos 25 anos?</span></a><a class="fv-card fv-chap" href="#cap8" data-tab="cap8"><span class="fv-chap-n">Capítulo 8</span><span class="fv-chap-t">Projeção financeira: Greenvolt versus Fundação</span></a><a class="fv-card fv-chap" href="#cap9" data-tab="cap9"><span class="fv-chap-n">Capítulo 9</span><span class="fv-chap-t">Enquadramento jurídico: ACC ou CER?</span></a><a class="fv-card fv-chap" href="#cap10" data-tab="cap10"><span class="fv-chap-n">Capítulo 10</span><span class="fv-chap-t">Efeito da alteração legislativa de 2026: isenção de CIEG</span></a><a class="fv-card fv-chap" href="#cap11" data-tab="cap11"><span class="fv-chap-n">Capítulo 11</span><span class="fv-chap-t">Validação ambiental: 51 toneladas de CO₂ e 2276 árvores</span></a><a class="fv-card fv-chap" href="#cap12" data-tab="cap12"><span class="fv-chap-n">Capítulo 12</span><span class="fv-chap-t">Análise do Contrato «Contrato_​Produtor_​Fundação_​Nossa_​Senhora_​Bom_​Sucesso.pdf»</span></a><a class="fv-card fv-chap" href="#cap13" data-tab="cap13"><span class="fv-chap-n">Capítulo 13</span><span class="fv-chap-t">Recomendações contratuais para negociação com a Greenvolt</span></a><a class="fv-card fv-chap" href="#cap14" data-tab="cap14"><span class="fv-chap-n">Capítulo 14</span><span class="fv-chap-t">Plano para uma análise detalhada do projeto</span></a><a class="fv-card fv-chap" href="#cap15" data-tab="cap15"><span class="fv-chap-n">Capítulo 15</span><span class="fv-chap-t">Questões a esclarecer antes de decisão</span></a><a class="fv-card fv-chap" href="#cap16" data-tab="cap16"><span class="fv-chap-n">Capítulo 16</span><span class="fv-chap-t">Conclusões</span></a><a class="fv-card fv-chap fv-chap-mm" href="#mindmap" data-tab="mindmap"><span class="fv-chap-n">Capítulo 17</span><span class="fv-chap-t">Mind Map — Pressupostos do Projeto</span></a><a class="fv-card fv-chap" href="#anexoa" data-tab="anexoa"><span class="fv-chap-n">Anexo A</span><span class="fv-chap-t">Tabela anual do modelo (estrutura da Proposta V2)</span></a><a class="fv-card fv-chap" href="#anexob" data-tab="anexob"><span class="fv-chap-n">Anexo B</span><span class="fv-chap-t">Enquadramento legal e referências oficiais</span></a><a class="fv-card fv-chap" href="#anexoc" data-tab="anexoc"><span class="fv-chap-n">Anexo C</span><span class="fv-chap-t">Normas técnicas a considerar no projeto de engenharia</span></a><a class="fv-card fv-chap" href="#anexod" data-tab="anexod"><span class="fv-chap-n">Anexo D</span><span class="fv-chap-t">Fórmulas financeiras e definições</span></a><a class="fv-card fv-chap" href="#anexoe" data-tab="anexoe"><span class="fv-chap-n">Anexo E</span><span class="fv-chap-t">Bibliografia</span></a><a class="fv-card fv-chap" href="#anexof" data-tab="anexof"><span class="fv-chap-n">Anexo F</span><span class="fv-chap-t">Fontes oficiais e legislação analisada</span></a><a class="fv-card fv-chap" href="#anexog" data-tab="anexog"><span class="fv-chap-n">Anexo G</span><span class="fv-chap-t">Glossário de Siglas e Acrónimos</span></a></div><nav class="fv-pager" aria-label="Navegação entre capítulos"><span></span><a class="fv-pg fv-pg-n" href="#cap1" data-tab="cap1">Seguinte →</a></nav></section>
+<section class="fv-sec" id="cap1" hidden>
+<p class="fv-eyebrow">Capítulo 1</p>
+<h2 class="fv-sec-t">Síntese Executiva</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap1" data-from="1" data-to="9" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap1-s1">Indicadores-chave</h3>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-1" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 1</caption><thead><tr><th data-field="c0">Indicador</th><th data-field="c1">Valor</th><th data-field="c2">Nota</th></tr></thead><tbody data-draw="tab" data-tab="1"></tbody></table></div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#inicio" data-tab="inicio">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap2" data-tab="cap2">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap2" hidden>
+<p class="fv-eyebrow">Capítulo 2</p>
+<h2 class="fv-sec-t">Âmbito, fontes e limitações</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap2" data-from="1" data-to="14" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap1" data-tab="cap1">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap3" data-tab="cap3">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap3" hidden>
+<p class="fv-eyebrow">Capítulo 3</p>
+<h2 class="fv-sec-t">Pressupostos técnicos, energéticos e financeiros</h2>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-2" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 2</caption><thead><tr><th data-field="c0">Parâmetro</th><th data-field="c1">Valor</th><th data-field="c2">Origem / estatuto</th></tr></thead><tbody data-draw="tab" data-tab="2"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap3" data-from="1" data-to="1" data-source="texto">—</div>
+<p class="fv-note"><a class="fv-btn" href="#mindmap" data-tab="mindmap">Ver o mind map dos pressupostos do projeto →</a></p>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap2" data-tab="cap2">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap4" data-tab="cap4">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap4" hidden>
+<p class="fv-eyebrow">Capítulo 4</p>
+<h2 class="fv-sec-t">Validação dos dados e balanço energético</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap4" data-from="1" data-to="8" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-3" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 3</caption><thead><tr><th data-field="c0">Fluxo no ano 1</th><th data-field="c1">Energia</th><th data-field="c2">Interpretação</th></tr></thead><tbody data-draw="tab" data-tab="3"></tbody></table></div>
+<div class="fv-card fv-chartcard" id="grafico-f1"><h3>Figura 1 — Balanço energético do ano 1</h3><p class="fv-desc">Balanço energético da Proposta V2 no ano 1: destino da produção da UPAC e origem do consumo da Fundação.</p><div class="fv-chart" id="ch-balanco" data-draw="ch_balanco" data-source="tabelas"></div></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap4" data-from="9" data-to="10" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap3" data-tab="cap3">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap5" data-tab="cap5">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap5" hidden>
+<p class="fv-eyebrow">Capítulo 5</p>
+<h2 class="fv-sec-t">Atualização da proposta Greenvolt V2 — verificação e incongruências</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap5" data-from="1" data-to="1" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap5-s1">Evolução da Proposta V1 para a Proposta V2</h3>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-4" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 4</caption><thead><tr><th data-field="c0">Parâmetro</th><th data-field="c1">Proposta V1 (V02)</th><th data-field="c2">Proposta V2 (V03)</th><th data-field="c3">Variação / nota</th></tr></thead><tbody data-draw="tab" data-tab="4"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap5" data-from="2" data-to="2" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap5-s2">Reprodução das poupanças declaradas</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap5" data-from="3" data-to="3" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-5" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 5</caption><thead><tr><th data-field="c0">Indicador</th><th data-field="c1">Proposta V2</th><th data-field="c2">Recalculado V03</th><th data-field="c3">Estado</th></tr></thead><tbody data-draw="tab" data-tab="5"></tbody></table></div>
+<h3 class="fv-h2" id="cap5-s3">Incongruências e omissões identificadas</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap5" data-from="4" data-to="4" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-6" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 6</caption><thead><tr><th data-field="c0">Item verificado</th><th data-field="c1">Proposta V2</th><th data-field="c2">Verificado / outro documento</th><th data-field="c3">Estado</th></tr></thead><tbody data-draw="tab" data-tab="6"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap5" data-from="5" data-to="5" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap4" data-tab="cap4">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap6" data-tab="cap6">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap6" hidden>
+<p class="fv-eyebrow">Capítulo 6</p>
+<h2 class="fv-sec-t">Análise técnica da instalação e da produção</h2>
+<h3 class="fv-h2" id="cap6-s1">Potência DC/AC e rendimento específico</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="1" data-to="4" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap6-s2">Projeção física a 25 anos</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="5" data-to="5" data-source="texto">—</div>
+<div class="fv-card fv-chartcard" id="grafico-f2"><h3>Figura 2 — Projeção física a 25 anos</h3><p class="fv-desc">Projeção anual de produção, consumo, autoconsumo e excedente; degradação de 0,5% ao ano. Valores anuais do Anexo A. Clique na legenda para ocultar séries.</p><div class="fv-chart" id="ch-producao" data-draw="ch_producao" data-source="tabelas"></div></div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-7" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 7</caption><thead><tr><th data-field="c0">Ano</th><th data-field="c1">Produção FV (kWh)</th><th data-field="c2">Autoconsumo (kWh)</th><th data-field="c3">Comunidade (kWh)</th><th data-field="c4">Rede (kWh)</th><th data-field="c5">Excedente (kWh)</th></tr></thead><tbody data-draw="tab" data-tab="7"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="6" data-to="6" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap6-s3">Cobertura sandwich coplanar e montagem sem perfuração</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="7" data-to="7" data-source="texto">—</div>
+<h4 class="fv-h3" id="cap6-s4">Simulação comparativa da inclinação: ótima local vs. montagem coplanar de baixa inclinação</h4>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="8" data-to="11" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-8" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 8</caption><thead><tr><th data-field="c0">Cenário</th><th data-field="c1">Inclinação</th><th data-field="c2">Perda vs. ótimo</th><th data-field="c3">Ano 1 (MWh)</th><th data-field="c4">Ano 25 (MWh)</th><th data-field="c5">Total 25 anos (MWh)</th></tr></thead><tbody data-draw="tab" data-tab="8"></tbody></table></div>
+<div class="fv-card fv-chartcard" id="grafico-f3"><h3>Figura 3 — Inclinação ótima (32°) vs. coplanar (5°)</h3><p class="fv-desc">Comparação ilustrativa entre a produção com inclinação coplanar de 5° e a inclinação ótima de referência para Lisboa (32°). A produção do cenário de 32° é inferida a partir da perda percentual arredondada do estudo; não é uma saída PVGIS gerada para a cobertura específica.</p><div class="fv-ctrl"><label>Métrica <select class="dash-select" id="incl-metric" aria-label="Métrica"><option value="c3" selected>Ano 1 (MWh)</option><option value="c4">Ano 25 (MWh)</option><option value="c5">Total 25 anos (MWh)</option></select></label></div><div class="fv-chart-s" id="ch-inclinacao" data-draw="ch_inclinacao" data-source="tabelas"></div></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="12" data-to="15" data-source="texto">—</div>
+<h4 class="fv-h3" id="cap6-s5">Avaliação estrutural preliminar: resistência ao vento, cargas transmitidas à cobertura sandwich e espaçamento entre filas</h4>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="16" data-to="16" data-source="texto">—</div>
+<h5 class="fv-h4" id="cap6-s6">Enquadramento normativo e escolha coerente dos Eurocódigos</h5>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="17" data-to="18" data-source="texto">—</div>
+<h5 class="fv-h4" id="cap6-s7">Triagem da ação do vento para a localização do Restelo</h5>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="19" data-to="20" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-9" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 9</caption><thead><tr><th data-field="c0">Parâmetro de triagem (1.ª geração)</th><th data-field="c1">Zona A</th><th data-field="c2">Zona B (hipótese de triagem para o Restelo)</th><th data-field="c3">Observação</th></tr></thead><tbody data-draw="tab" data-tab="9"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="21" data-to="22" data-source="texto">—</div>
+<h5 class="fv-h4" id="cap6-s8">Caminho de cargas e verificações da cobertura sandwich</h5>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="23" data-to="23" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-10" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 10</caption><thead><tr><th data-field="c0">Etapa do caminho de cargas</th><th data-field="c1">Modo de falha/efeito a verificar</th><th data-field="c2">Evidência necessária</th></tr></thead><tbody data-draw="tab" data-tab="10"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="24" data-to="25" data-source="texto">—</div>
+<h5 class="fv-h4" id="cap6-s9">Espaçamento entre filas de módulos e risco de sombreamento</h5>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="26" data-to="27" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-11" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 11</caption><thead><tr><th data-field="c0">Cenário geométrico (módulo portrait; L = 2,382 m)</th><th data-field="c1">5° — filas baixas elevadas</th><th data-field="c2">32° — filas elevadas de referência</th><th data-field="c3">Significado</th></tr></thead><tbody data-draw="tab" data-tab="11"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="28" data-to="29" data-source="texto">—</div>
+<h5 class="fv-h4" id="cap6-s10">Dados, cálculos e entregáveis obrigatórios antes da decisão</h5>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-12" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 12</caption><thead><tr><th data-field="c0">Entregável</th><th data-field="c1">Dados mínimos / conteúdo</th><th data-field="c2">Critério de aceitação</th></tr></thead><tbody data-draw="tab" data-tab="12"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap6" data-from="30" data-to="38" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap5" data-tab="cap5">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap7" data-tab="cap7">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap7" hidden>
+<p class="fv-eyebrow">Capítulo 7</p>
+<h2 class="fv-sec-t">Tarifas: o que pode acontecer ao longo dos 25 anos?</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap7" data-from="1" data-to="4" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap7-s1">Cenários de indexação do modelo</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap7" data-from="5" data-to="5" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-13" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 13 — Tarifa unitária — Greenvolt, energia autoconsumida (CP5.1(a))</caption><thead><tr><th data-field="c0">Ano</th><th data-field="c1">Indexação 1%</th><th data-field="c2">Indexação 2%</th><th data-field="c3">Indexação 3%</th></tr></thead><tbody data-draw="tab" data-tab="13"></tbody></table></div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-14" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 14 — Tarifa unitária — energia de outras UPAC (CP5.1(c))</caption><thead><tr><th data-field="c0">Ano</th><th data-field="c1">Indexação 1%</th><th data-field="c2">Indexação 2%</th><th data-field="c3">Indexação 3%</th></tr></thead><tbody data-draw="tab" data-tab="14"></tbody></table></div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-15" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 15 — Tarifa unitária — rede de referência</caption><thead><tr><th data-field="c0">Ano</th><th data-field="c1">Indexação 1%</th><th data-field="c2">Indexação 2%</th><th data-field="c3">Indexação 3%</th></tr></thead><tbody data-draw="tab" data-tab="15"></tbody></table></div>
+<div class="fv-card fv-chartcard" id="grafico-f4"><h3>Figura 4 — Trajetória das três tarifas</h3><p class="fv-desc">Trajetória das três tarifas nos pressupostos da Proposta V2 (Greenvolt e comunidade +1%/ano; rede +3%/ano).</p><div class="fv-ctrl"><label>Cenário <select class="dash-select" id="tar-idx" aria-label="Cenário"><option value="prop" selected>Pressupostos da proposta (anos 1 a 25)</option><option value="c1">Tudo a 1%</option><option value="c2">Tudo a 2%</option><option value="c3">Tudo a 3%</option></select></label></div><div class="fv-chart" id="ch-tarifas" data-draw="ch_tarifas" data-source="tabelas"></div></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap7" data-from="6" data-to="7" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap7-s2">Componentes da fatura e efeitos da rede</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap7" data-from="8" data-to="9" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap6" data-tab="cap6">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap8" data-tab="cap8">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap8" hidden>
+<p class="fv-eyebrow">Capítulo 8</p>
+<h2 class="fv-sec-t">Projeção financeira: Greenvolt versus Fundação</h2>
+<h3 class="fv-h2" id="cap8-s1">Modelo de negócio analisado</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap8" data-from="1" data-to="3" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap8-s2">Cenário central do investidor (proxy Greenvolt) — hipóteses</h3>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-16" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 16</caption><thead><tr><th data-field="c0">Indicador</th><th data-field="c1">Valor</th><th data-field="c2">Interpretação</th></tr></thead><tbody data-draw="tab" data-tab="16"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap8" data-from="4" data-to="4" data-source="texto">—</div>
+<div class="fv-card fv-chartcard" id="grafico-f5"><h3>Figura 5 — Cash flow acumulado do investidor</h3><p class="fv-desc">Cash flow acumulado do investidor (proxy Greenvolt) nos cenários de CAPEX e de venda do excedente. Dados da folha Cenarios_GC do Excel V03.</p><div class="fv-ctrl"><label>CAPEX FV <select class="dash-select" id="cf-capex" aria-label="CAPEX FV"><option value="0.8">0,80 €/Wp</option><option value="1" selected>1,00 €/Wp</option><option value="1.2">1,20 €/Wp</option></select></label></div><div class="fv-chart" id="ch-cf" data-draw="ch_cf" data-source="cf_investidor"></div></div>
+<h3 class="fv-h2" id="cap8-s3">Sensibilidade do investidor a CAPEX e valorização do excedente</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap8" data-from="5" data-to="5" data-source="texto">—</div>
+<div class="fv-card fv-chartcard" id="grafico-sens"><h3>Sensibilidade do investidor a CAPEX e excedente</h3><p class="fv-desc">Cada célula é um cenário da tabela seguinte; o contorno marca o cenário central (1,00 €/Wp e 50% do excedente vendido a membros).</p><div class="fv-ctrl"><label>Indicador <select class="dash-select" id="sens-metric" aria-label="Indicador"><option value="c2" selected>TIR</option><option value="c3">VAL a 6%</option><option value="c4">CF líquido 25 anos</option><option value="c5">ROI simples</option></select></label></div><div class="fv-chart-s" id="ch-sens" data-draw="ch_sens" data-source="tabelas"></div></div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-17" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 17</caption><thead><tr><th data-field="c0">CAPEX FV</th><th data-field="c1">Excedente vendido a membros</th><th data-field="c2">TIR</th><th data-field="c3">VAL 6%</th><th data-field="c4">CF líquido 25 anos</th><th data-field="c5">ROI simples</th></tr></thead><tbody data-draw="tab" data-tab="17"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap8" data-from="6" data-to="6" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap8-s4">Benefício económico da Fundação</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap8" data-from="7" data-to="8" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-18" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 18</caption><thead><tr><th data-field="c0">Cenário</th><th data-field="c1">Poupança ano 1</th><th data-field="c2">Acumulada 25 anos</th><th data-field="c3">Média anual</th><th data-field="c4">VAL 6%</th></tr></thead><tbody data-draw="tab" data-tab="18"></tbody></table></div>
+<div class="fv-card fv-chartcard" id="grafico-f6"><h3>Figura 6 — Poupança da Fundação por cenário</h3><p class="fv-desc">Poupança acumulada da Fundação nos cenários de indexação e de comparabilidade de preços.</p><div class="fv-ctrl"><label>Indicador <select class="dash-select" id="poup-metric" aria-label="Indicador"><option value="c2" selected>Acumulada 25 anos</option><option value="c1">Poupança ano 1</option><option value="c3">Média anual</option><option value="c4">VAL 6%</option></select></label></div><div class="fv-chart-s" id="ch-poupanca" data-draw="ch_poupanca" data-source="tabelas"></div></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap8" data-from="9" data-to="9" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap7" data-tab="cap7">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap9" data-tab="cap9">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap9" hidden>
+<p class="fv-eyebrow">Capítulo 9</p>
+<h2 class="fv-sec-t">Enquadramento jurídico: ACC ou CER?</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap9" data-from="1" data-to="1" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap9-s1">Autoconsumo Coletivo (ACC)</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap9" data-from="2" data-to="3" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap9-s2">Proximidade e ligação à RESP</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap9" data-from="4" data-to="4" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap9-s3">Comunidade de Energia Renovável (CER)</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap9" data-from="5" data-to="6" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap9-s4">Contrato de Aproveitamento Energético Renovável (CAER)</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap9" data-from="7" data-to="10" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap9-s5">Procedimento e instalação</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap9" data-from="11" data-to="12" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap9-s6">Modelo recomendado para diligência</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap9" data-from="13" data-to="13" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap8" data-tab="cap8">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap10" data-tab="cap10">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap10" hidden>
+<p class="fv-eyebrow">Capítulo 10</p>
+<h2 class="fv-sec-t">Efeito da alteração legislativa de 2026: isenção de CIEG</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap10" data-from="1" data-to="2" data-source="texto">—</div>
+<div class="fv-card fv-chartcard" id="grafico-cieg"><h3>Linha do tempo da isenção de CIEG</h3><p class="fv-desc">Os 25 anos de exploração divididos pelos períodos da tabela seguinte.</p><div class="fv-chart-s" id="ch-cieg" data-draw="ch_cieg" data-source="tabelas"></div></div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-19" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 19</caption><thead><tr><th data-field="c0">Período de exploração</th><th data-field="c1">Tratamento a modelizar</th><th data-field="c2">Requisito</th></tr></thead><tbody data-draw="tab" data-tab="19"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap10" data-from="3" data-to="3" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap9" data-tab="cap9">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap11" data-tab="cap11">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap11" hidden>
+<p class="fv-eyebrow">Capítulo 11</p>
+<h2 class="fv-sec-t">Validação ambiental: 51 toneladas de CO₂ e 2276 árvores</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap11" data-from="1" data-to="1" data-source="texto">—</div>
+<div class="fv-card fv-chartcard" id="grafico-co2"><h3>Emissões evitadas no ano 1 (tCO₂e)</h3><p class="fv-desc">Fatores APA da tabela seguinte comparados com as 51 t/ano referidas na Proposta V2 (barra cinzenta, não validada).</p><div class="fv-chart-s" id="ch-co2" data-draw="ch_co2" data-source="tabelas"></div></div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-20" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 20</caption><thead><tr><th data-field="c0">Fator de referência</th><th data-field="c1">Emissões evitadas indicativas no ano 1</th><th data-field="c2">Total de 25 anos (fator constante; degradação 0,5%)</th></tr></thead><tbody data-draw="tab" data-tab="20"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap11" data-from="2" data-to="4" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap10" data-tab="cap10">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap12" data-tab="cap12">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap12" hidden>
+<p class="fv-eyebrow">Capítulo 12</p>
+<h2 class="fv-sec-t">Análise do Contrato «Contrato_​Produtor_​Fundação_​Nossa_​Senhora_​Bom_​Sucesso.pdf»</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="1" data-to="12" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap12-s1">Estrutura, objeto e prazo</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="13" data-to="17" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap12-s2">Preço, indexação e faturação</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="18" data-to="19" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap12-s3">Excedente: o principal valor económico cedido</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="20" data-to="21" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap12-s4">Árvores, cobertura e arrendamento</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="22" data-to="23" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap12-s5">Valor compensatório, opção de compra e cessação antecipada</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="24" data-to="30" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-21" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 21</caption><thead><tr><th data-field="c0">Ano</th><th data-field="c1">Anexo V (€)</th><th data-field="c2">Proposta V2 (€)</th><th data-field="c3">Valor atual dos benefícios da compra (€)</th><th data-field="c4">Valor atual − preço (€)</th><th data-field="c5">Leitura</th></tr></thead><tbody data-draw="tab" data-tab="21"></tbody></table></div>
+<div class="fv-card fv-chartcard" id="grafico-f7"><h3>Figura 7 — Valor compensatório vs. valor atual dos benefícios</h3><p class="fv-desc">Valor compensatório e de opção de compra (Anexo V e Proposta V2) comparado com o valor atual dos benefícios de comprar a UPAC.</p><div class="fv-chart" id="ch-opcao" data-draw="ch_opcao" data-source="tabelas"></div></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="31" data-to="31" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap12-s6">Responsabilidades, seguros e cláusulas assimétricas</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="32" data-to="33" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap12-s7">Incongruências e lacunas de redação</h3>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-22" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 22</caption><thead><tr><th data-field="c0">Matéria</th><th data-field="c1">Proposta V2</th><th data-field="c2">Contrato (cláusula)</th></tr></thead><tbody data-draw="tab" data-tab="22"></tbody></table></div>
+<h3 class="fv-h2" id="cap12-s8">Matriz de risco das cláusulas</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="34" data-to="34" data-source="texto">—</div>
+<div class="fv-card fv-chartcard" id="grafico-risco"><h3>Cláusulas por nível de risco</h3><p class="fv-desc">Contagem das 37 cláusulas da matriz seguinte, pelo nível de risco atribuído.</p><div class="fv-chart-s" id="ch-risco" data-draw="ch_risco" data-source="niveis_risco"></div></div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-23" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 23</caption><thead><tr><th data-field="c0">Cláusula — tema</th><th data-field="c1">Risco / impacto para a Fundação</th><th data-field="c2">Nível</th><th data-field="c3">Recomendação de negociação</th></tr></thead><tbody data-draw="tab" data-tab="23"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap12" data-from="35" data-to="35" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap11" data-tab="cap11">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap13" data-tab="cap13">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap13" hidden>
+<p class="fv-eyebrow">Capítulo 13</p>
+<h2 class="fv-sec-t">Recomendações contratuais para negociação com a Greenvolt</h2>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-24" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 24</caption><thead><tr><th data-field="c0">Matéria</th><th data-field="c1">Cláusula / evidência que a Fundação deve exigir</th></tr></thead><tbody data-draw="tab" data-tab="24"></tbody></table></div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap12" data-tab="cap12">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap14" data-tab="cap14">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap14" hidden>
+<p class="fv-eyebrow">Capítulo 14</p>
+<h2 class="fv-sec-t">Plano para uma análise detalhada do projeto</h2>
+<h3 class="fv-h2" id="cap14-s1">Fase 1 — Auditoria de consumos e energia</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap14" data-from="1" data-to="1" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap14-s2">Fase 2 — Auditoria à cobertura e engenharia</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap14" data-from="2" data-to="2" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap14-s3">Fase 3 — Estudo de produção</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap14" data-from="3" data-to="3" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap14-s4">Fase 4 — Estrutura legal e comunitária</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap14" data-from="4" data-to="4" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap14-s5">Fase 5 — Modelo financeiro e fiscal</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap14" data-from="5" data-to="5" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap14-s6">Fase 6 — Negociação e contrato</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap14" data-from="6" data-to="6" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap14-s7">Fase 7 — Implementação e monitorização</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap14" data-from="7" data-to="7" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap13" data-tab="cap13">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap15" data-tab="cap15">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap15" hidden>
+<p class="fv-eyebrow">Capítulo 15</p>
+<h2 class="fv-sec-t">Questões a esclarecer antes de decisão</h2>
+<h3 class="fv-h2" id="cap15-s1">Documentação a receber da GreenVolt</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap15" data-from="1" data-to="21" data-source="texto">—</div>
+<h4 class="fv-h3" id="cap15-s2">Tabela comparativa — pressupostos do modelo da Fundação, valores da Proposta V2 e documentos a entregar pela GreenVolt.</h4>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-25" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 25</caption><thead><tr><th data-field="c0">Parâmetro</th><th data-field="c1">Valor — modelo Fundação (V03)</th><th data-field="c2">Valor — Proposta V2 / Contrato</th><th data-field="c3">Documento a entregar pela GreenVolt</th></tr></thead><tbody data-draw="tab" data-tab="25"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap15" data-from="22" data-to="22" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap15-s3">Dados, cálculos e entregáveis obrigatórios antes da decisão</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap15" data-from="23" data-to="34" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap15-s4">Componentes da fatura e efeitos da rede</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap15" data-from="35" data-to="39" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap15-s5">Isenção de CIEG: período, elegibilidade e atualização do modelo financeiro</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap15" data-from="40" data-to="42" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap15-s6">Validação dos indicadores ambientais: 51 toneladas de CO₂ e 2276 árvores</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap15" data-from="43" data-to="43" data-source="texto">—</div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-26" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 26</caption><thead><tr><th data-field="c0">Fator de referência</th><th data-field="c1">Emissões evitadas indicativas no ano 1</th><th data-field="c2">Total de 25 anos (fator constante; degradação 0,5%)</th></tr></thead><tbody data-draw="tab" data-tab="26"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="cap15" data-from="44" data-to="46" data-source="texto">—</div>
+<h3 class="fv-h2" id="cap15-s7">Outras questões operacionais a fechar com a GreenVolt</h3>
+<div class="fv-txt" data-draw="txt" data-sec="cap15" data-from="47" data-to="65" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap14" data-tab="cap14">← Anterior</a><a class="fv-pg fv-pg-n" href="#cap16" data-tab="cap16">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="cap16" hidden>
+<p class="fv-eyebrow">Capítulo 16</p>
+<h2 class="fv-sec-t">Conclusões</h2>
+<div class="fv-txt" data-draw="txt" data-sec="cap16" data-from="1" data-to="6" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap15" data-tab="cap15">← Anterior</a><a class="fv-pg fv-pg-n" href="#mindmap" data-tab="mindmap">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="mindmap" hidden>
+<p class="fv-eyebrow">Capítulo 17</p>
+<h2 class="fv-sec-t">Mind Map — Pressupostos do Projeto</h2>
+<p class="fv-p">Mapa mental que resume os pressupostos do projeto fotovoltaico da sede da Fundação, a partir do relatório V03: seis ramos — síntese e indicadores, análise técnica e energética, enquadramento financeiro e tarifário, enquadramento jurídico e regulatório, análise do contrato e riscos, e recomendações e plano de ação.</p>
+<p class="fv-note">Fonte: ficheiro «Pressupostos_d_Projeto_FV_Mind Map_V03.png». Use «Ampliar» para ler a imagem em tamanho real; abaixo, o mesmo conteúdo em texto, com ligação ao capítulo do relatório que desenvolve cada ramo.</p>
+<div class="fv-card fv-mm" id="mindmap-imagem"><div class="fv-ctrl fv-mm-ctrl"><button type="button" class="fv-tema" id="mm-fit" aria-pressed="true">Ajustar à largura</button><button type="button" class="fv-tema" id="mm-zoom" aria-pressed="false">Ampliar (tamanho real)</button></div><div class="fv-mm-box" id="mm-box"><img class="fv-mm-img" id="mm-img-fit" src="mindmap_web.png" alt="Mind map dos pressupostos do Projeto Fotovoltaico Fundação Restelo: seis ramos com os dados técnicos, energéticos, financeiros, jurídicos, contratuais e as recomendações." loading="lazy"><img class="fv-mm-img fv-mm-full" id="mm-img-full" src="mindmap_full.png" alt="Mind map dos pressupostos do projeto, em tamanho real." loading="lazy" hidden></div></div>
+<h3 class="fv-h2" id="mindmap-s1">Leitura do mind map, ramo a ramo</h3>
+<div class="fv-mm-grid" id="mm-ramos" data-draw="mm_outline" data-source="mindmap">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#cap16" data-tab="cap16">← Anterior</a><a class="fv-pg fv-pg-n" href="#anexoa" data-tab="anexoa">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="anexoa" hidden>
+<p class="fv-eyebrow">Anexo A</p>
+<h2 class="fv-sec-t">Tabela anual do modelo (estrutura da Proposta V2)</h2>
+<div class="fv-card fv-chartcard" id="grafico-anexo"><h3>Energia, poupança e tarifas, ano a ano</h3><p class="fv-desc">Valores anuais da tabela seguinte. Escolha a vista.</p><div class="fv-ctrl"><label>Vista <select class="dash-select" id="anexo-vista" aria-label="Vista"><option value="energia" selected>Energia (kWh)</option><option value="poupanca">Poupança (€)</option><option value="tarifas">Tarifas (€/kWh)</option></select></label></div><div class="fv-chart" id="ch-anexo" data-draw="ch_anexo" data-source="tabelas"></div></div>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-27" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 27 — A tabela abaixo reproduz a estrutura da pág. 8 da Proposta V2 com os valores anuais do modelo Excel V03 (folha Tabela_Anual_25_anos), nos pressupostos da proposta: degradação de 0,5%/ano, tarifas Greenvolt e da comunidade +1%/ano e rede +3%/ano. A coluna «Excedente cedido» é adicional: produção menos autoconsumo, cedida ao Promotor nos termos da CG5.</caption><thead><tr><th data-field="c0">Ano</th><th data-field="c1">Tarifa Greenvolt €/kWh</th><th data-field="c2">Autoconsumo UPAC kWh</th><th data-field="c3">Poupança autoconsumo €</th><th data-field="c4">Tarifa comunidade €/kWh</th><th data-field="c5">Energia comunidade kWh</th><th data-field="c6">Poupança comunidade €</th><th data-field="c7">Tarifa rede €/kWh</th><th data-field="c8">Consumo da rede kWh</th><th data-field="c9">Produção FV kWh</th><th data-field="c10">Excedente cedido kWh</th><th data-field="c11">Poupança total €</th></tr></thead><tbody data-draw="tab" data-tab="27"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="anexoa" data-from="1" data-to="5" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#mindmap" data-tab="mindmap">← Anterior</a><a class="fv-pg fv-pg-n" href="#anexob" data-tab="anexob">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="anexob" hidden>
+<p class="fv-eyebrow">Anexo B</p>
+<h2 class="fv-sec-t">Enquadramento legal e referências oficiais</h2>
+<div class="fv-txt" data-draw="txt" data-sec="anexob" data-from="1" data-to="78" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#anexoa" data-tab="anexoa">← Anterior</a><a class="fv-pg fv-pg-n" href="#anexoc" data-tab="anexoc">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="anexoc" hidden>
+<p class="fv-eyebrow">Anexo C</p>
+<h2 class="fv-sec-t">Normas técnicas a considerar no projeto de engenharia</h2>
+<div class="fv-txt" data-draw="txt" data-sec="anexoc" data-from="1" data-to="1" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#anexob" data-tab="anexob">← Anterior</a><a class="fv-pg fv-pg-n" href="#anexod" data-tab="anexod">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="anexod" hidden>
+<p class="fv-eyebrow">Anexo D</p>
+<h2 class="fv-sec-t">Fórmulas financeiras e definições</h2>
+<div class="fv-twrap"><table class="fv-table fv-doc-table" id="tabela-28" data-source="tabelas" data-row-key="id"><caption class="fv-cap">Tabela 28</caption><thead><tr><th data-field="c0">Indicador</th><th data-field="c1">Fórmula / definição</th><th data-field="c2">Nota</th></tr></thead><tbody data-draw="tab" data-tab="28"></tbody></table></div>
+<div class="fv-txt" data-draw="txt" data-sec="anexod" data-from="1" data-to="1" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#anexoc" data-tab="anexoc">← Anterior</a><a class="fv-pg fv-pg-n" href="#anexoe" data-tab="anexoe">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="anexoe" hidden>
+<p class="fv-eyebrow">Anexo E</p>
+<h2 class="fv-sec-t">Bibliografia</h2>
+<div class="fv-txt" data-draw="txt" data-sec="anexoe" data-from="1" data-to="1" data-source="texto">—</div>
+<h3 class="fv-h2" id="anexoe-s1">Documentos do projeto</h3>
+<div class="fv-txt" data-draw="txt" data-sec="anexoe" data-from="2" data-to="11" data-source="texto">—</div>
+<h3 class="fv-h2" id="anexoe-s2">Informação comercial do Promotor</h3>
+<div class="fv-txt" data-draw="txt" data-sec="anexoe" data-from="12" data-to="17" data-source="texto">—</div>
+<h3 class="fv-h2" id="anexoe-s3">Literatura técnica e científica</h3>
+<div class="fv-txt" data-draw="txt" data-sec="anexoe" data-from="18" data-to="29" data-source="texto">—</div>
+<h3 class="fv-h2" id="anexoe-s4">Ferramentas e cartografia técnica</h3>
+<div class="fv-txt" data-draw="txt" data-sec="anexoe" data-from="30" data-to="32" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#anexod" data-tab="anexod">← Anterior</a><a class="fv-pg fv-pg-n" href="#anexof" data-tab="anexof">Seguinte →</a></nav>
+</section>
+<section class="fv-sec" id="anexof" hidden>
+<p class="fv-eyebrow">Anexo F</p>
+<h2 class="fv-sec-t">Fontes oficiais e legislação analisada</h2>
+<div class="fv-txt" data-draw="txt" data-sec="anexof" data-from="1" data-to="1" data-source="texto">—</div>
+<h3 class="fv-h2" id="anexof-s1">Legislação</h3>
+<div class="fv-txt" data-draw="txt" data-sec="anexof" data-from="2" data-to="28" data-source="texto">—</div>
+<h3 class="fv-h2" id="anexof-s2">Entidades reguladoras e organismos oficiais</h3>
+<div class="fv-txt" data-draw="txt" data-sec="anexof" data-from="29" data-to="53" data-source="texto">—</div>
+<h3 class="fv-h2" id="anexof-s3">Normas técnicas</h3>
+<div class="fv-txt" data-draw="txt" data-sec="anexof" data-from="54" data-to="61" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#anexoe" data-tab="anexoe">← Anterior</a><a class="fv-pg fv-pg-n" href="#anexog" data-tab="anexog">Seguinte →</a></nav>
+</section>
+<section class="fv-sec fv-gloss" id="anexog" hidden>
+<p class="fv-eyebrow">Anexo G</p>
+<h2 class="fv-sec-t">Glossário de Siglas e Acrónimos</h2>
+<div class="fv-txt" data-draw="txt" data-sec="anexog" data-from="1" data-to="131" data-source="texto">—</div>
+<nav class="fv-pager" aria-label="Navegação entre capítulos"><a class="fv-pg" href="#anexof" data-tab="anexof">← Anterior</a><span></span></nav>
+</section>
+</main>
+</div>
+</div>
+<script src="../comum/core.js"></script>
+<script src="doc.js"></script>
+<script src="../comum/tema.js"></script>
+</body>
+</html>
+

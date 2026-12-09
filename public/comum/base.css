@@ -1,0 +1,51 @@
+/* Variáveis de base dos dashboards (identidade Pharus: cores, letras e tamanhos).
+   No claude.ai vinham do próprio artefacto; aqui são definidas para as páginas funcionarem sozinhas. */
+
+:root {
+  --font-anthropic-sans: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-anthropic-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --cds-font-size-caption: 12px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 20px;
+  --cds-font-size-title: 34px;
+  --cds-font-weight-medium: 500;
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 16px;
+  --cds-gap-lg: 24px;
+  --cds-pad-lg: 16px;
+  --cds-radius: 6px;
+
+  color-scheme: light;
+  --color-bg: #f8f9fa; --color-panel: #ffffff; --color-fg: #162238; --color-fg-muted: #4a5568; --cds-text-secondary: #4a5568;
+  --color-border-line: #e2e5eb; --cds-border: #e2e5eb; --color-ok: #2e7d32; --color-warn: #ed6c02; --color-bad: #ba1a1a;
+  --cds-chart-axis: #75777e; --cds-chart-grid: #e2e5eb; --cds-chart-reference: #4a5568; --cds-chart-muted: #b4b9c4; --cds-chart-status-critical: #ba1a1a;
+  --cds-surface-popover: #ffffff; --cds-shadow-popover: 0 8px 24px -4px rgba(32, 45, 75, 0.14);
+  --fv-c0: #202d4b; --fv-c1: #9b7e4b; --fv-c2: #2b8c8c; --fv-c3: #c4691b; --fv-c4: #8b5d7d; --fv-c5: #788c5d; --fv-c6: #75777e; --fv-c7: #c4a66e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #0d1624; --color-panel: #141d32; --color-fg: #f0f1f2; --color-fg-muted: #8a93a8; --cds-text-secondary: #8a93a8;
+    --color-border-line: #2a3550; --cds-border: #2a3550; --color-ok: #7fc88a; --color-warn: #ffb74d; --color-bad: #ffb4ab;
+    --cds-chart-axis: #8a93a8; --cds-chart-grid: #2a3550; --cds-chart-reference: #c5cad6; --cds-chart-muted: #4a5570; --cds-chart-status-critical: #ffb4ab;
+    --cds-surface-popover: #1d2840; --cds-shadow-popover: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+    --fv-c0: #b9c6ec; --fv-c1: #c4a66e; --fv-c2: #4ea4a4; --fv-c3: #e08a3c; --fv-c4: #b38aa6; --fv-c5: #93a877; --fv-c6: #8a93a8; --fv-c7: #e3cfa0;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--color-bg); }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); -webkit-font-smoothing: antialiased; }
+.dash-page { max-width: 1440px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 48px; }
+/* The page fills the window when a light/dark choice is made */
+.fv.fv-tema-claro, .fv.fv-tema-escuro { min-height: calc(100vh - 72px); }
+a { color: inherit; }
+
+.dash-select { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 28px 6px 10px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background-color: var(--color-panel); color: var(--color-fg); max-width: 100%; }
+.dash-skeleton { min-height: 120px; border-radius: var(--cds-radius); background: linear-gradient(90deg, var(--color-panel) 25%, var(--color-border-line) 50%, var(--color-panel) 75%); background-size: 200% 100%; animation: dash-sk 1.4s ease-in-out infinite; }
+@keyframes dash-sk { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .dash-skeleton { animation: none; } }
+
+.dash-back { display: inline-flex; gap: 6px; align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-decoration: none; margin-bottom: 12px; }
+.dash-back:hover { color: var(--color-fg); }

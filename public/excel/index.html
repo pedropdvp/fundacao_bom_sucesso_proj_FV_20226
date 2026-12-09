@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23162238%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23d9a441%22/%3E%3C/svg%3E">
+<title>Dashboard do Excel V03 — Projeto Fotovoltaico da Fundação (Restelo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../comum/base.css">
+<script>
+  window.DASH_DATASETS = {
+    anual: 'data/anual.json',
+    anual_total: 'data/anual_total.json',
+    cen_fund: 'data/cen_fund.json',
+    cen_gc: 'data/cen_gc.json',
+    contrato: 'data/contrato.json',
+    diligencia: 'data/diligencia.json',
+    evolucao: 'data/evolucao.json',
+    modelo: 'data/modelo.json',
+    modelo_total: 'data/modelo_total.json',
+    notas: 'data/notas.json',
+    opcao: 'data/opcao.json',
+    opcao_total: 'data/opcao_total.json',
+    premissas: 'data/premissas.json',
+    resumo: 'data/resumo.json',
+    tarifas: 'data/tarifas.json',
+    verificacao: 'data/verificacao.json'
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="../comum/dash.js"></script>
+</head>
+<body class="dash-page">
+<a class="dash-back" href="../">← Todos os dashboards</a>
+<style>
+.fv { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.fv-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); line-height: 1.2; }
+.fv-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+.fv-lead { font-size: var(--cds-font-size-body); line-height: 1.55; margin: var(--cds-gap-sm) 0 0; max-width: 72ch; }
+.fv-lead b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.fv-tabs { display: flex; gap: var(--cds-gap-xs); flex-wrap: wrap; border-bottom: 1px solid var(--color-border-line); padding-bottom: var(--cds-gap-xs); position: sticky; top: 0; z-index: 3; background: var(--color-bg); }
+.fv-tab { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg-muted); cursor: pointer; }
+.fv-tab[aria-selected="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.fv-sec { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.fv [hidden] { display: none !important; }
+.fv-sec > h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.fv-desc { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; margin: 0; max-width: 90ch; }
+.fv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.fv-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.fv-kpi-l { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.35; }
+.fv-kpi-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 6px 0 2px; white-space: nowrap; }
+.fv-kpi-c { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv-ok { color: var(--color-ok); }
+.fv-bad { color: var(--color-bad); }
+.fv-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--cds-gap-md); }
+.fv-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 4px; }
+.fv-card .fv-desc { margin-bottom: var(--cds-gap-sm); }
+.fv-chart { min-height: 240px; }
+.fv-chart-s { min-height: 120px; }
+.fv-ctrl { display: flex; gap: var(--cds-gap-sm); flex-wrap: wrap; align-items: center; margin-bottom: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv-ctrl label { display: flex; gap: 6px; align-items: center; }
+.fv-frame { position: relative; }
+.fv-frame svg { display: block; max-width: 100%; overflow: visible; }
+.fv-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 9px; font-size: var(--cds-font-size-caption); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fv-tip-h { font-weight: var(--cds-font-weight-medium); margin-bottom: 2px; }
+.fv-tip-l { display: flex; align-items: center; gap: 6px; color: var(--cds-text-secondary); }
+.fv-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; }
+.fv-leg { font: inherit; font-size: var(--cds-font-size-caption); display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 2px 0; color: var(--color-fg); cursor: pointer; }
+.fv-leg.is-off { opacity: 0.4; text-decoration: line-through; }
+.fv-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; border: 1.5px solid transparent; flex: none; }
+.fv-sw-dash { background: transparent; border-style: dashed; }
+.fv-axis text, .fv-catlabel, .fv-reflabel { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.fv-axis line, .fv-axis path { stroke: var(--cds-chart-axis); }
+.fv-grid line { stroke: var(--cds-chart-grid); }
+.fv-zero { stroke: var(--cds-chart-axis); }
+.fv-ref { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
+.fv-rule { stroke: var(--cds-chart-reference); }
+.fv-line { fill: none; stroke-width: 2; }
+.fv-hit { fill: transparent; }
+.fv-vallabel { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.fv-cellv { fill: var(--color-fg); font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.fv-cell.is-hl { stroke: var(--color-fg); stroke-width: 2; }
+.fv-donut { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; }
+.fv-donut-v { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); fill: var(--color-fg); }
+.fv-donut-s { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); }
+.fv-donut-leg { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); flex: 1 1 180px; }
+.fv-donut-leg li { display: flex; gap: 8px; align-items: baseline; }
+.fv-dl-n { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv-dl-v { font-variant-numeric: tabular-nums; }
+.fv-twrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); max-height: 640px; }
+.fv-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.fv-table th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: bottom; z-index: 1; }
+.fv-table td { padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.fv-table th.fv-num, .fv-table td.fv-num { text-align: right; white-space: nowrap; }
+.fv-table .fv-note { color: var(--color-fg-muted); min-width: 220px; }
+.fv-table .fv-sticky { position: sticky; left: 0; background: var(--color-bg); white-space: nowrap; }
+.fv-table th.fv-sticky { background: var(--color-panel); z-index: 2; }
+.fv-table tr.fv-group td { background: var(--color-panel); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+.fv-table tr.fv-row-warn td { color: var(--color-bad); }
+.fv-table tr.fv-row-hl td { background: color-mix(in srgb, var(--color-ok) 10%, transparent); }
+.fv-table tr.crit-1 .fv-crit { color: var(--color-bad); font-weight: var(--cds-font-weight-medium); }
+.fv-table tr.crit-2 .fv-crit { color: var(--color-warn); }
+.fv-table a { color: inherit; }
+.fv-wide .fv-table td { white-space: nowrap; }
+.fv-msg { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.fv-list { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: var(--cds-gap-sm); line-height: 1.5; font-size: var(--cds-font-size-body); }
+.fv-notes { display: flex; flex-direction: column; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.fv-notes p { margin: 0; }
+.fv-minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--cds-gap-sm); min-height: 80px; }
+.fv-mini { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); }
+.fv-mini-v { font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; margin-top: 4px; }
+@media print {
+  .fv-tabs, .fv-ctrl { display: none; }
+  .fv-sec + .fv-sec { break-before: page; }
+  .fv-twrap { max-height: none; overflow: visible; }
+}
+
+/* ===== Pharus: texto justificado, botão Claro/Escuro e temas forçados ===== */
+:where(.fv) :where(p, li, blockquote) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+:where(.fv) :where(td, th, .fv-tip, .fv-legend, .fv-kpi, .fv-nav, .fv-pager) :where(p, li) { text-align: start; hyphens: manual; }
+.fv-head h1, .fv-sec-t, .fv-cover-t { font-weight: 600; letter-spacing: -0.015em; }
+.fv-dhead { display: flex; gap: var(--cds-gap-md); align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.fv-dhead > div { flex: 1 1 320px; min-width: 0; }
+.fv-acts { display: inline-flex; gap: var(--cds-gap-sm); align-items: center; flex-wrap: wrap; }
+.fv-tema { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: var(--cds-font-size-caption); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
+.fv-tema:hover { color: var(--color-fg); border-color: var(--color-fg-muted); }
+.fv-tema:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.fv-tema-sw { position: relative; flex: none; width: 30px; height: 16px; border-radius: 999px; background: var(--color-border-line); }
+.fv-tema-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-fg); transition: transform 0.18s ease; }
+.fv-tema[aria-pressed="true"] .fv-tema-sw::after { transform: translateX(14px); }
+.fv-tema[aria-pressed="false"] .fv-tema-txt:first-child, .fv-tema[aria-pressed="true"] .fv-tema-txt:last-child { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+@media (prefers-reduced-motion: reduce) { .fv-tema-sw::after { transition: none; } }
+@media print { .fv-tema { display: none !important; } }
+.fv.fv-tema-claro, .fv.fv-tema-escuro { background: var(--color-bg); color: var(--color-fg); padding: var(--cds-gap-md); border-radius: calc(var(--cds-radius) + 4px); }
+.fv.fv-tema-claro {
+  color-scheme: light;
+  --color-bg: #f8f9fa; --color-panel: #ffffff; --color-fg: #162238; --color-fg-muted: #4a5568; --cds-text-secondary: #4a5568;
+  --color-border-line: #e2e5eb; --cds-border: #e2e5eb; --color-ok: #2e7d32; --color-warn: #ed6c02; --color-bad: #ba1a1a;
+  --cds-chart-axis: #75777e; --cds-chart-grid: #e2e5eb; --cds-chart-reference: #4a5568; --cds-chart-muted: #b4b9c4; --cds-chart-status-critical: #ba1a1a;
+  --cds-surface-popover: #ffffff; --cds-shadow-popover: 0 8px 24px -4px rgba(32, 45, 75, 0.14);
+  --fv-c0: #202d4b; --fv-c1: #9b7e4b; --fv-c2: #2b8c8c; --fv-c3: #c4691b; --fv-c4: #8b5d7d; --fv-c5: #788c5d; --fv-c6: #75777e; --fv-c7: #c4a66e;
+}
+.fv.fv-tema-escuro {
+  color-scheme: dark;
+  --color-bg: #0d1624; --color-panel: #141d32; --color-fg: #f0f1f2; --color-fg-muted: #8a93a8; --cds-text-secondary: #8a93a8;
+  --color-border-line: #2a3550; --cds-border: #2a3550; --color-ok: #7fc88a; --color-warn: #ffb74d; --color-bad: #ffb4ab;
+  --cds-chart-axis: #8a93a8; --cds-chart-grid: #2a3550; --cds-chart-reference: #c5cad6; --cds-chart-muted: #4a5570; --cds-chart-status-critical: #ffb4ab;
+  --cds-surface-popover: #1d2840; --cds-shadow-popover: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  --fv-c0: #b9c6ec; --fv-c1: #c4a66e; --fv-c2: #4ea4a4; --fv-c3: #e08a3c; --fv-c4: #b38aa6; --fv-c5: #93a877; --fv-c6: #8a93a8; --fv-c7: #e3cfa0;
+}
+.fv.fv-tema-claro select, .fv.fv-tema-escuro select { background-color: var(--color-panel); color: var(--color-fg); border-color: var(--color-border-line); }
+
+.fv-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 7px 14px; border-radius: 999px; background: var(--color-fg); color: var(--color-bg); text-decoration: none; white-space: nowrap; border: 1px solid var(--color-fg); }
+.fv-btn:hover { opacity: 0.88; }
+.fv-table tr.st-ok .fv-crit { color: var(--color-ok); }
+.fv-table tr.st-ok td.fv-num:nth-last-child(2) { color: var(--color-ok); }
+.fv-kpi-v.fv-kpi-sm { font-size: var(--cds-font-size-heading); }
+.fv-callout { border-left: 3px solid var(--color-warn); background: var(--color-panel); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); font-size: var(--cds-font-size-body); line-height: 1.5; margin: 0; }
+.fv-ctrl label { max-width: 100%; min-width: 0; }
+.fv-ctrl select { max-width: 100%; min-width: 0; }
+@media print { .fv-btn { display: none !important; } }
+
+/* ===== Títulos com a fonte do apple.com (SF Pro Display; fora de dispositivos Apple cai para Helvetica Neue/Arial) ===== */
+.fv h1, .fv h2, .fv h3, .fv h4, .fv-head h1, .fv-sec > h2, .fv-card h3 {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600; letter-spacing: -0.015em; font-feature-settings: "kern";
+}
+.fv-head h1 { letter-spacing: -0.022em; line-height: 1.1; }
+</style>
+
+<div class="fv" lang="pt-PT">
+<header class="fv-head fv-dhead" id="topo">
+<div><h1>Fotovoltaico 130,2 kWp — Fundação Restelo</h1>
+<p class="fv-sub">Análise a 25 anos · todas as sheets do ficheiro Analise_Fotovoltaica_Fundacao_Restelo_Tabela_25_Anos_V03.xlsx (Proposta Greenvolt V2 e minuta de Contrato de Membro Produtor)</p></div>
+<div class="fv-acts"><a class="fv-btn" id="btn-relatorio" href="../relatorio/">Relatório V03 →</a>
+<button type="button" class="fv-tema" id="fv-tema" aria-pressed="false" aria-label="Mudar para modo escuro" title="Modo claro / escuro"><span class="fv-tema-txt">Claro</span><span class="fv-tema-sw" aria-hidden="true"></span><span class="fv-tema-txt">Escuro</span></button></div>
+</header>
+<nav class="fv-tabs" role="tablist" aria-label="Sheets do Excel"><button type="button" class="fv-tab" role="tab" data-tab="visao" aria-selected="true">Visão geral</button><button type="button" class="fv-tab" role="tab" data-tab="resumo" aria-selected="false">Resumo</button><button type="button" class="fv-tab" role="tab" data-tab="premissas" aria-selected="false">Premissas</button><button type="button" class="fv-tab" role="tab" data-tab="modelo" aria-selected="false">Modelo 25 anos</button><button type="button" class="fv-tab" role="tab" data-tab="cengc" aria-selected="false">Cenários investidor</button><button type="button" class="fv-tab" role="tab" data-tab="cenfund" aria-selected="false">Cenários Fundação</button><button type="button" class="fv-tab" role="tab" data-tab="tarifas" aria-selected="false">Tarifas</button><button type="button" class="fv-tab" role="tab" data-tab="verificacao" aria-selected="false">Verificação da proposta</button><button type="button" class="fv-tab" role="tab" data-tab="opcao" aria-selected="false">Opção de compra</button><button type="button" class="fv-tab" role="tab" data-tab="contrato" aria-selected="false">Análise do contrato</button><button type="button" class="fv-tab" role="tab" data-tab="diligencia" aria-selected="false">Diligência</button><button type="button" class="fv-tab" role="tab" data-tab="anual" aria-selected="false">Tabela do projeto FV a 25 anos</button></nav>
+<section class="fv-sec" id="visao">
+<p class="fv-lead">Com a Proposta V2 (<b data-draw="val" data-source="resumo" data-field="valor" data-where="id=pot_dc" data-fmt="dec1">—</b> kWp), a UPAC produz <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=prod_anual" data-fmt="int">—</b> kWh no ano 1. A Fundação autoconsome <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=autoconsumo" data-fmt="int">—</b> kWh e o excedente de <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=excedente" data-fmt="int">—</b> kWh (<b data-draw="val" data-source="energia_ano1" data-field="quota" data-where="parte=Excedente%20cedido%20ao%20Promotor" data-fmt="pct1">—</b> da produção) é cedido ao Promotor. Nos pressupostos da proposta, a Fundação poupa <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=poup_ano1" data-fmt="eur0">—</b> no ano 1 e <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=poup_acum" data-fmt="eur0">—</b> em 25 anos, sem investimento. Para o investidor (proxy com CAPEX de <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=capex" data-fmt="eur0">—</b>), a TIR é de <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=tir_gc" data-fmt="pct2">—</b>, <span data-draw="cmp_tir" data-source="resumo premissas">—</span> da taxa de desconto de <b data-draw="val" data-source="premissas" data-field="valor" data-where="id=p34" data-fmt="pct1">—</b>, com VAL de <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=val_gc" data-fmt="eur0">—</b> e payback no ano <b data-draw="val" data-source="payback_gc" data-fmt="int">—</b>. A minuta do contrato tem <b data-draw="val" data-source="contrato_nivel" data-field="n" data-where="nivel=Alto" data-fmt="int">—</b> cláusulas de risco alto e a verificação encontrou <b data-draw="val" data-source="resumo" data-field="valor" data-where="id=n_incongr" data-fmt="int">—</b> incongruências e omissões.</p>
+<div class="fv-kpis" id="kpis">
+<div class="fv-card" id="kpi-potencia"><div class="fv-kpi-l">Potência DC instalada</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=pot_dc" data-fmt="dec1">—</div><div class="fv-kpi-c">kWp · 210 painéis</div></div>
+<div class="fv-card" id="kpi-producao"><div class="fv-kpi-l">Produção no ano 1</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=prod_anual" data-fmt="int">—</div><div class="fv-kpi-c">kWh/ano</div></div>
+<div class="fv-card" id="kpi-autoconsumo"><div class="fv-kpi-l">Autoconsumo da Fundação</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=autoconsumo" data-fmt="int">—</div><div class="fv-kpi-c">kWh/ano</div></div>
+<div class="fv-card" id="kpi-excedente"><div class="fv-kpi-l">Excedente cedido ao Promotor</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=excedente" data-fmt="int">—</div><div class="fv-kpi-c">kWh/ano · sem contrapartida</div></div>
+<div class="fv-card" id="kpi-poup1"><div class="fv-kpi-l">Poupança no ano 1</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=poup_ano1" data-fmt="eur0">—</div><div class="fv-kpi-c">autoconsumo + comunidade</div></div>
+<div class="fv-card" id="kpi-poup"><div class="fv-kpi-l">Poupança acumulada da Fundação</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=poup_acum" data-fmt="eur0">—</div><div class="fv-kpi-c">25 anos · pressupostos da proposta</div></div>
+<div class="fv-card" id="kpi-poup22"><div class="fv-kpi-l">Poupança com indexação 2% / 2%</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=poup_2_2" data-fmt="eur0">—</div><div class="fv-kpi-c">25 anos · sensibilidade</div></div>
+<div class="fv-card" id="kpi-tir"><div class="fv-kpi-l">TIR do investidor</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=tir_gc" data-fmt="pct2">—</div><div class="fv-kpi-c">proxy Greenvolt, antes de impostos</div></div>
+<div class="fv-card" id="kpi-val"><div class="fv-kpi-l">VAL do investidor</div><div class="fv-kpi-v" data-draw="val" data-signed data-source="resumo" data-field="valor" data-where="id=val_gc" data-fmt="eur0">—</div><div class="fv-kpi-c">à taxa de desconto do modelo</div></div>
+<div class="fv-card" id="kpi-payback"><div class="fv-kpi-l">Payback do investidor</div><div class="fv-kpi-v" data-draw="val" data-source="payback_gc" data-fmt="ano">—</div><div class="fv-kpi-c">1.º ano com cash flow acumulado ≥ 0</div></div>
+<div class="fv-card" id="kpi-risco"><div class="fv-kpi-l">Cláusulas de risco alto</div><div class="fv-kpi-v" data-draw="val" data-source="contrato_nivel" data-field="n" data-where="nivel=Alto" data-fmt="int">—</div><div class="fv-kpi-c">na minuta do contrato</div></div>
+<div class="fv-card" id="kpi-co2"><div class="fv-kpi-l">CO₂e evitado</div><div class="fv-kpi-v" data-draw="val" data-source="resumo" data-field="valor" data-where="id=co2_2023" data-fmt="dec2">—</div><div class="fv-kpi-c">t/ano · fator APA 2023</div></div>
+</div>
+<div class="fv-grid2">
+<div class="fv-card" id="g-prod-card"><h3>Para onde vai a produção do ano 1</h3><p class="fv-desc">Só uma pequena parte da produção é consumida na sede; o resto é cedido ao Promotor.</p><div class="fv-chart" data-draw="g_prod" data-source="energia_ano1"></div></div>
+<div class="fv-card" id="g-cons-card"><h3>De onde vem a energia da Fundação</h3><p class="fv-desc">Consumo anual da sede repartido por origem, no ano 1.</p><div class="fv-chart" data-draw="g_cons" data-source="consumo_ano1"></div></div>
+<div class="fv-card" id="g-acum-card"><h3>Cash flow acumulado do investidor e poupança da Fundação</h3><p class="fv-desc">Anos 0 a 25. A linha tracejada marca o ano de payback. Clique na legenda para ocultar séries.</p><div class="fv-chart" data-draw="g_acum" data-source="modelo payback_gc"></div></div>
+<div class="fv-card" id="g-poup-card"><h3>Poupança anual da Fundação</h3><p class="fv-desc">Autoconsumo e energia da comunidade, anos 1 a 25 (rede +3%/ano, IPC 1%/ano).</p><div class="fv-chart" data-draw="g_poup" data-source="modelo"></div></div>
+<div class="fv-card" id="g-heat-card"><h3>TIR do investidor por CAPEX e venda do excedente</h3><p class="fv-desc">Verde: acima da taxa de desconto; vermelho: abaixo. O contorno marca o cenário central.</p><div class="fv-chart-s" data-draw="g_heat_tir" data-source="cen_gc premissas"></div></div>
+<div class="fv-card" id="g-fund-card"><h3>Poupança da Fundação por cenário de indexação</h3><p class="fv-desc">Poupança acumulada a 25 anos; a primeira barra usa os pressupostos da proposta.</p><div class="fv-chart-s" data-draw="g_fund" data-source="cen_fund"></div></div>
+</div>
+</section>
+<section class="fv-sec" id="resumo" hidden>
+<h2>Resumo</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="resumo_titulo" data-source="notas" data-field="texto" data-where="id=resumo_titulo">—</b><br><span data-draw="nota" data-note="resumo_desc" data-source="notas" data-field="texto" data-where="id=resumo_desc">—</span></p>
+<div class="fv-twrap"><table class="fv-table" data-source="resumo" data-row-key="id"><thead><tr><th data-field="indicador">Indicador</th><th class="fv-num" data-field="valor">Valor</th><th data-field="unidade">Unidade</th></tr></thead><tbody data-draw="resumo_tb"></tbody></table></div>
+<div class="fv-card" id="conclusoes-card"><h3>Conclusões críticas</h3><ol class="fv-list" data-draw="conclusoes" data-source="notas"></ol></div>
+</section>
+<section class="fv-sec" id="premissas" hidden>
+<h2>Premissas</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="premissas_titulo" data-source="notas" data-field="texto" data-where="id=premissas_titulo">—</b><br><span data-draw="nota" data-note="premissas_desc" data-source="notas" data-field="texto" data-where="id=premissas_desc">—</span></p>
+<div class="fv-grid2">
+<div class="fv-card" id="prem-tar-card"><h3>Tarifas contratuais e de referência</h3><p class="fv-desc">€/kWh no ano 1. A diferença para a rede é a base da poupança; à tarifa Greenvolt acrescem IVA e TAR (CG4.5).</p><div class="fv-chart-s" data-draw="prem_tar" data-source="premissas"></div></div>
+<div class="fv-card" id="prem-energia-card"><h3>Balanço energético anual</h3><p class="fv-desc">Consumo da Fundação por origem e produção da UPAC por destino (kWh/ano).</p><div class="fv-chart-s" data-draw="prem_energia" data-source="premissas"></div></div>
+</div>
+<div class="fv-ctrl"><label>Secção <select class="dash-select" data-draw="prem_sec" aria-label="Secção das premissas" data-source="premissas"></select></label></div>
+<div class="fv-twrap"><table class="fv-table" data-source="premissas" data-row-key="id"><thead><tr><th data-field="parametro">Parâmetro</th><th class="fv-num" data-field="valor">Valor</th><th data-field="unidade">Unidade</th><th data-field="nota">Origem / estatuto</th></tr></thead><tbody data-draw="prem_tb"></tbody></table></div>
+</section>
+<section class="fv-sec" id="modelo" hidden>
+<h2>Modelo 25 anos</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="modelo_titulo" data-source="notas" data-field="texto" data-where="id=modelo_titulo">—</b><br><span data-draw="nota" data-note="modelo_desc" data-source="notas" data-field="texto" data-where="id=modelo_desc">—</span></p>
+<div class="fv-card" id="mod-metric-card"><h3>Explorar qualquer coluna do modelo</h3>
+<div class="fv-ctrl"><label>Métrica <select class="dash-select" id="modelo-metric" aria-label="Métrica do modelo"><option value="degradacao">Fator de degradação</option><option value="producao">Produção FV (kWh)</option><option value="consumo">Consumo total Fundação (kWh)</option><option value="autoconsumo">Autoconsumo UPAC (kWh)</option><option value="comunidade">Energia da comunidade recebida (kWh)</option><option value="rede">Consumo da rede (kWh)</option><option value="excedente">Excedente cedido ao Promotor (kWh)</option><option value="tar_gv">Tarifa Greenvolt (€/kWh)</option><option value="tar_com">Tarifa comunidade (€/kWh)</option><option value="tar_rede">Tarifa rede referência (€/kWh)</option><option value="custo_sem">Custo sem projeto (€)</option><option value="custo_com">Custo com projeto (€)</option><option value="poup_aut">Poupança autoconsumo (€)</option><option value="poup_com">Poupança energia comunidade (€)</option><option value="poup_total">Poupança total Fundação (€)</option><option value="poup_acum">Poupança acumulada Fundação (€)</option><option value="pag_promotor">Pagamentos da Fundação ao Promotor (€)</option><option value="rec_aut">Receita GC — autoconsumo Fundação (€)</option><option value="rec_membros">Receita GC — excedente a membros (€)</option><option value="rec_mercado">Receita GC — excedente ao mercado (€)</option><option value="custos_op">Custos operacionais GC (€)</option><option value="inversor">Substituição inversor (€)</option><option value="cf_gc">Cash flow líquido GC (€)</option><option value="cf_gc_acum">Cash flow acumulado GC (€)</option><option value="co2_fe2023">CO2e evitado — FE 2023 (t)</option><option value="co2_media5">CO2e evitado — média 5 anos (t)</option></select></label></div>
+<div class="fv-chart" data-draw="mod_metric" data-source="modelo"></div></div>
+<div class="fv-grid2">
+<div class="fv-card" id="mod-energia-card"><h3>Destino da produção por ano</h3><p class="fv-desc">A produção e o autoconsumo descem com a degradação dos módulos; a quota do excedente mantém-se.</p><div class="fv-chart" data-draw="mod_energia" data-source="modelo"></div></div>
+<div class="fv-card" id="mod-custos-card"><h3>Custo da energia da Fundação</h3><p class="fv-desc">Custo anual sem projeto (tudo da rede) e com projeto; a tracejado, os pagamentos ao Promotor.</p><div class="fv-chart" data-draw="mod_custos" data-source="modelo"></div></div>
+<div class="fv-card" id="mod-fluxos-card"><h3>Receitas e custos do investidor</h3><p class="fv-desc">Proxy Greenvolt: custos abaixo de zero; a substituição do inversor pesa no ano em que ocorre.</p><div class="fv-chart" data-draw="mod_fluxos" data-source="modelo"></div></div>
+<div class="fv-card" id="mod-co2-card"><h3>CO₂e evitado por ano</h3><p class="fv-desc">Toneladas, com o fator APA 2023 e com a média 2019–2023.</p><div class="fv-chart" data-draw="mod_co2" data-source="modelo"></div></div>
+</div>
+<h3>Tabela completa do modelo</h3>
+<div class="fv-twrap fv-wide"><table class="fv-table" data-source="modelo" data-row-key="ano"><thead><tr><th class="fv-num" data-field="ano">Ano</th><th class="fv-num" data-field="degradacao">Fator de degradação</th><th class="fv-num" data-field="producao">Produção FV (kWh)</th><th class="fv-num" data-field="consumo">Consumo total Fundação (kWh)</th><th class="fv-num" data-field="autoconsumo">Autoconsumo UPAC (kWh)</th><th class="fv-num" data-field="comunidade">Energia da comunidade recebida (kWh)</th><th class="fv-num" data-field="rede">Consumo da rede (kWh)</th><th class="fv-num" data-field="excedente">Excedente cedido ao Promotor (kWh)</th><th class="fv-num" data-field="tar_gv">Tarifa Greenvolt (€/kWh)</th><th class="fv-num" data-field="tar_com">Tarifa comunidade (€/kWh)</th><th class="fv-num" data-field="tar_rede">Tarifa rede referência (€/kWh)</th><th class="fv-num" data-field="custo_sem">Custo sem projeto (€)</th><th class="fv-num" data-field="custo_com">Custo com projeto (€)</th><th class="fv-num" data-field="poup_aut">Poupança autoconsumo (€)</th><th class="fv-num" data-field="poup_com">Poupança energia comunidade (€)</th><th class="fv-num" data-field="poup_total">Poupança total Fundação (€)</th><th class="fv-num" data-field="poup_acum">Poupança acumulada Fundação (€)</th><th class="fv-num" data-field="pag_promotor">Pagamentos da Fundação ao Promotor (€)</th><th class="fv-num" data-field="rec_aut">Receita GC — autoconsumo Fundação (€)</th><th class="fv-num" data-field="rec_membros">Receita GC — excedente a membros (€)</th><th class="fv-num" data-field="rec_mercado">Receita GC — excedente ao mercado (€)</th><th class="fv-num" data-field="custos_op">Custos operacionais GC (€)</th><th class="fv-num" data-field="inversor">Substituição inversor (€)</th><th class="fv-num" data-field="cf_gc">Cash flow líquido GC (€)</th><th class="fv-num" data-field="cf_gc_acum">Cash flow acumulado GC (€)</th><th class="fv-num" data-field="co2_fe2023">CO2e evitado — FE 2023 (t)</th><th class="fv-num" data-field="co2_media5">CO2e evitado — média 5 anos (t)</th></tr></thead><tbody data-draw="mod_tb"></tbody></table></div>
+<h3>Totais a 25 anos</h3>
+<div class="fv-twrap fv-wide"><table class="fv-table" data-source="modelo_total" data-row-key="ano"><thead><tr><th class="fv-num" data-field="ano">Ano</th><th class="fv-num" data-field="degradacao">Fator de degradação</th><th class="fv-num" data-field="producao">Produção FV (kWh)</th><th class="fv-num" data-field="consumo">Consumo total Fundação (kWh)</th><th class="fv-num" data-field="autoconsumo">Autoconsumo UPAC (kWh)</th><th class="fv-num" data-field="comunidade">Energia da comunidade recebida (kWh)</th><th class="fv-num" data-field="rede">Consumo da rede (kWh)</th><th class="fv-num" data-field="excedente">Excedente cedido ao Promotor (kWh)</th><th class="fv-num" data-field="tar_gv">Tarifa Greenvolt (€/kWh)</th><th class="fv-num" data-field="tar_com">Tarifa comunidade (€/kWh)</th><th class="fv-num" data-field="tar_rede">Tarifa rede referência (€/kWh)</th><th class="fv-num" data-field="custo_sem">Custo sem projeto (€)</th><th class="fv-num" data-field="custo_com">Custo com projeto (€)</th><th class="fv-num" data-field="poup_aut">Poupança autoconsumo (€)</th><th class="fv-num" data-field="poup_com">Poupança energia comunidade (€)</th><th class="fv-num" data-field="poup_total">Poupança total Fundação (€)</th><th class="fv-num" data-field="poup_acum">Poupança acumulada Fundação (€)</th><th class="fv-num" data-field="pag_promotor">Pagamentos da Fundação ao Promotor (€)</th><th class="fv-num" data-field="rec_aut">Receita GC — autoconsumo Fundação (€)</th><th class="fv-num" data-field="rec_membros">Receita GC — excedente a membros (€)</th><th class="fv-num" data-field="rec_mercado">Receita GC — excedente ao mercado (€)</th><th class="fv-num" data-field="custos_op">Custos operacionais GC (€)</th><th class="fv-num" data-field="inversor">Substituição inversor (€)</th><th class="fv-num" data-field="cf_gc">Cash flow líquido GC (€)</th><th class="fv-num" data-field="cf_gc_acum">Cash flow acumulado GC (€)</th><th class="fv-num" data-field="co2_fe2023">CO2e evitado — FE 2023 (t)</th><th class="fv-num" data-field="co2_media5">CO2e evitado — média 5 anos (t)</th></tr></thead><tbody data-draw="mod_tot_tb"></tbody></table></div>
+</section>
+<section class="fv-sec" id="cengc" hidden>
+<h2>Cenários do investidor</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="cengc_titulo" data-source="notas" data-field="texto" data-where="id=cengc_titulo">—</b><br><span data-draw="nota" data-note="cengc_desc" data-source="notas" data-field="texto" data-where="id=cengc_desc">—</span></p>
+<div class="fv-grid2">
+<div class="fv-card" id="cen-heat-card"><h3>Matriz de sensibilidade</h3>
+<div class="fv-ctrl"><label>Indicador <select class="dash-select" id="cen-metric" aria-label="Indicador da matriz"><option value="tir">TIR do investidor</option><option value="val">VAL à taxa de desconto</option><option value="cf_acum">Cash flow acumulado 25 anos</option><option value="roi">ROI simples 25 anos</option></select></label></div>
+<p class="fv-desc">Linhas: CAPEX FV por Wp (mais os carregadores VE). Colunas: fração do excedente vendida a membros (o resto vai ao mercado). Passe o cursor para ver os quatro indicadores.</p>
+<div class="fv-chart-s" data-draw="cen_heat" data-source="cen_gc premissas"></div></div>
+<div class="fv-card" id="cen-lines-card"><h3>Cash flow acumulado por cenário</h3>
+<div class="fv-ctrl"><label>CAPEX <select class="dash-select" id="cen-capex" aria-label="CAPEX do cenário"><option value="0.8">0,80 €/Wp</option><option value="1">1,00 €/Wp</option><option value="1.2">1,20 €/Wp</option></select></label></div>
+<div class="fv-chart" data-draw="cen_lines" data-source="cen_gc_acum cen_gc"></div></div>
+</div>
+<h3>Indicadores por cenário</h3>
+<div class="fv-twrap"><table class="fv-table" data-source="cen_gc" data-row-key="id"><thead><tr><th class="fv-num" data-field="capex_wp">CAPEX FV (€/Wp)</th><th class="fv-num" data-field="fracao">Fração do excedente vendida a membros</th><th data-field="descricao">Descrição</th><th class="fv-num" data-field="tir">TIR investidor (%)</th><th class="fv-num" data-field="val">VAL @ taxa (€)</th><th class="fv-num" data-field="cf_acum">Cash flow líquido acumulado 25 anos (€)</th><th class="fv-num" data-field="receita">Receita bruta 25 anos (€)</th><th class="fv-num" data-field="custos">Custos operacionais + inversor 25 anos (€)</th><th class="fv-num" data-field="roi">ROI simples 25 anos (%)</th></tr></thead><tbody data-draw="cen_tb"></tbody></table></div>
+<h3>Cash flows anuais por cenário (€)</h3>
+<div class="fv-twrap fv-wide"><table class="fv-table" data-source="cen_gc" data-row-key="id"><thead><tr><th class="fv-sticky" data-field="descricao">Cenário</th><th class="fv-num" data-field="ano_0">Ano 0</th><th class="fv-num" data-field="ano_1">Ano 1</th><th class="fv-num" data-field="ano_2">Ano 2</th><th class="fv-num" data-field="ano_3">Ano 3</th><th class="fv-num" data-field="ano_4">Ano 4</th><th class="fv-num" data-field="ano_5">Ano 5</th><th class="fv-num" data-field="ano_6">Ano 6</th><th class="fv-num" data-field="ano_7">Ano 7</th><th class="fv-num" data-field="ano_8">Ano 8</th><th class="fv-num" data-field="ano_9">Ano 9</th><th class="fv-num" data-field="ano_10">Ano 10</th><th class="fv-num" data-field="ano_11">Ano 11</th><th class="fv-num" data-field="ano_12">Ano 12</th><th class="fv-num" data-field="ano_13">Ano 13</th><th class="fv-num" data-field="ano_14">Ano 14</th><th class="fv-num" data-field="ano_15">Ano 15</th><th class="fv-num" data-field="ano_16">Ano 16</th><th class="fv-num" data-field="ano_17">Ano 17</th><th class="fv-num" data-field="ano_18">Ano 18</th><th class="fv-num" data-field="ano_19">Ano 19</th><th class="fv-num" data-field="ano_20">Ano 20</th><th class="fv-num" data-field="ano_21">Ano 21</th><th class="fv-num" data-field="ano_22">Ano 22</th><th class="fv-num" data-field="ano_23">Ano 23</th><th class="fv-num" data-field="ano_24">Ano 24</th><th class="fv-num" data-field="ano_25">Ano 25</th></tr></thead><tbody data-draw="cen_flux_tb"></tbody></table></div>
+</section>
+<section class="fv-sec" id="cenfund" hidden>
+<h2>Cenários da Fundação</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="cenfund_titulo" data-source="notas" data-field="texto" data-where="id=cenfund_titulo">—</b><br><span data-draw="nota" data-note="cenfund_desc" data-source="notas" data-field="texto" data-where="id=cenfund_desc">—</span></p>
+<div class="fv-grid2">
+<div class="fv-card" id="cf-hbar-card"><h3>Poupança acumulada a 25 anos por cenário</h3><p class="fv-desc">Com indexação igual na rede e na tarifa Greenvolt, ou com TAR/IVA a acrescer ao preço Greenvolt, a poupança cai.</p><div class="fv-chart-s" data-draw="cf_hbar" data-source="cen_fund"></div></div>
+<div class="fv-card" id="cf-lines-card"><h3>Poupança anual por cenário</h3><p class="fv-desc">Anos 1 a 25. Clique na legenda para ocultar cenários.</p><div class="fv-chart" data-draw="cf_lines" data-source="cen_fund"></div></div>
+</div>
+<h3>Indicadores por cenário</h3>
+<div class="fv-twrap"><table class="fv-table" data-source="cen_fund" data-row-key="id"><thead><tr><th class="fv-num" data-field="rede">Inflação tarifa rede (%/ano)</th><th class="fv-num" data-field="ipc">IPC tarifa Greenvolt (%/ano)</th><th class="fv-num" data-field="acresc">Acréscimo de comparabilidade (€/kWh)</th><th data-field="descricao">Descrição</th><th class="fv-num" data-field="acum">Poupança acumulada 25 anos (€)</th><th class="fv-num" data-field="media">Poupança média anual (€)</th><th class="fv-num" data-field="val">VAL @ taxa (€)</th><th class="fv-num" data-field="ano1">Poupança ano 1 (€)</th></tr></thead><tbody data-draw="cf_tb"></tbody></table></div>
+<h3>Poupança anual por cenário (€)</h3>
+<div class="fv-twrap fv-wide"><table class="fv-table" data-source="cen_fund" data-row-key="id"><thead><tr><th class="fv-sticky" data-field="descricao">Cenário</th><th class="fv-num" data-field="ano_1">Ano 1</th><th class="fv-num" data-field="ano_2">Ano 2</th><th class="fv-num" data-field="ano_3">Ano 3</th><th class="fv-num" data-field="ano_4">Ano 4</th><th class="fv-num" data-field="ano_5">Ano 5</th><th class="fv-num" data-field="ano_6">Ano 6</th><th class="fv-num" data-field="ano_7">Ano 7</th><th class="fv-num" data-field="ano_8">Ano 8</th><th class="fv-num" data-field="ano_9">Ano 9</th><th class="fv-num" data-field="ano_10">Ano 10</th><th class="fv-num" data-field="ano_11">Ano 11</th><th class="fv-num" data-field="ano_12">Ano 12</th><th class="fv-num" data-field="ano_13">Ano 13</th><th class="fv-num" data-field="ano_14">Ano 14</th><th class="fv-num" data-field="ano_15">Ano 15</th><th class="fv-num" data-field="ano_16">Ano 16</th><th class="fv-num" data-field="ano_17">Ano 17</th><th class="fv-num" data-field="ano_18">Ano 18</th><th class="fv-num" data-field="ano_19">Ano 19</th><th class="fv-num" data-field="ano_20">Ano 20</th><th class="fv-num" data-field="ano_21">Ano 21</th><th class="fv-num" data-field="ano_22">Ano 22</th><th class="fv-num" data-field="ano_23">Ano 23</th><th class="fv-num" data-field="ano_24">Ano 24</th><th class="fv-num" data-field="ano_25">Ano 25</th></tr></thead><tbody data-draw="cf_flux_tb"></tbody></table></div>
+</section>
+<section class="fv-sec" id="tarifas" hidden>
+<h2>Tarifas</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="tarifas_titulo" data-source="notas" data-field="texto" data-where="id=tarifas_titulo">—</b><br><span data-draw="nota" data-note="tarifas_desc" data-source="notas" data-field="texto" data-where="id=tarifas_desc">—</span></p>
+<div class="fv-grid2">
+<div class="fv-card" id="tar-lines-card"><h3>Projeção das tarifas</h3><p class="fv-desc">Greenvolt com IPC de 1%, 2% e 3%; comunidade com IPC de 1%; rede com 3% e 2% por ano. Clique na legenda para ocultar séries.</p><div class="fv-chart" data-draw="tar_lines" data-source="tarifas"></div></div>
+<div class="fv-card" id="tar-dif-card"><h3>Diferencial rede − Greenvolt</h3><p class="fv-desc">É este diferencial, multiplicado pelo autoconsumo, que gera a poupança.</p><div class="fv-chart" data-draw="tar_dif" data-source="tarifas"></div></div>
+</div>
+<div class="fv-twrap"><table class="fv-table" data-source="tarifas" data-row-key="ano"><thead><tr><th class="fv-num" data-field="ano">Ano</th><th class="fv-num" data-field="gv1">Greenvolt — IPC 1% (€/kWh)</th><th class="fv-num" data-field="com1">Comunidade — IPC 1% (€/kWh)</th><th class="fv-num" data-field="rede3">Rede — 3% (€/kWh)</th><th class="fv-num" data-field="dif31">Diferencial rede − Greenvolt (3%/1%)</th><th class="fv-num" data-field="rede2">Rede — 2% (€/kWh)</th><th class="fv-num" data-field="gv2">Greenvolt — IPC 2% (€/kWh)</th><th class="fv-num" data-field="dif22">Diferencial rede − Greenvolt (2%/2%)</th><th class="fv-num" data-field="gv3">Greenvolt — IPC 3% (€/kWh)</th></tr></thead><tbody data-draw="tar_tb"></tbody></table></div>
+<p class="fv-desc" data-draw="nota" data-note="tarifas_nota" data-source="notas" data-field="texto" data-where="id=tarifas_nota">—</p>
+</section>
+<section class="fv-sec" id="verificacao" hidden>
+<h2>Verificação da proposta</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="verif_titulo" data-source="notas" data-field="texto" data-where="id=verif_titulo">—</b><br><span data-draw="nota" data-note="verif_desc" data-source="notas" data-field="texto" data-where="id=verif_desc">—</span></p>
+<p class="fv-lead"><b data-draw="val" data-source="verif_estado" data-field="n" data-where="estado=Total" data-fmt="int">—</b> pontos verificados: <b data-draw="val" data-source="verif_estado" data-field="n" data-where="estado=Coerente" data-fmt="int">—</b> coerentes, <b data-draw="val" data-source="verif_estado" data-field="n" data-where="estado=Incongruente" data-fmt="int">—</b> incongruentes, <b data-draw="val" data-source="verif_estado" data-field="n" data-where="estado=N%C3%A3o%20reproduz%C3%ADvel" data-fmt="int">—</b> não reproduzíveis, <b data-draw="val" data-source="verif_estado" data-field="n" data-where="estado=Omiss%C3%A3o" data-fmt="int">—</b> omissões e <b data-draw="val" data-source="verif_estado" data-field="n" data-where="estado=A%20demonstrar" data-fmt="int">—</b> a demonstrar.</p>
+<div class="fv-card" id="ver-chart-card"><h3>Pontos por estado</h3><p class="fv-desc">Estado agrupado pela primeira palavra (por exemplo, «Incongruente com APA» conta como incongruente).</p><div class="fv-chart-s" data-draw="ver_chart" data-source="verif_estado"></div></div>
+<div class="fv-ctrl"><label>Estado <select class="dash-select" data-draw="ver_estado" aria-label="Filtrar por estado" data-source="verificacao"></select></label></div>
+<div class="fv-twrap"><table class="fv-table" data-source="verificacao" data-row-key="n"><thead><tr><th class="fv-num" data-field="n">N.º</th><th data-field="item">Item verificado</th><th class="fv-num" data-field="proposta">Valor na proposta</th><th class="fv-num" data-field="verificado">Valor verificado / recalculado</th><th class="fv-num" data-field="diferenca">Diferença (proposta − verificado)</th><th data-field="metodo">Método / fonte</th><th data-field="estado">Estado</th></tr></thead><tbody data-draw="ver_tb"></tbody></table></div>
+<h3 data-draw="nota" data-note="evolucao_titulo" data-source="notas" data-field="texto" data-where="id=evolucao_titulo">—</h3>
+<div class="fv-twrap"><table class="fv-table" data-source="evolucao" data-row-key="id"><thead><tr><th data-field="parametro">Parâmetro</th><th class="fv-num" data-field="v1">Proposta V1 / V02</th><th class="fv-num" data-field="v2">Proposta V2 / V03</th><th class="fv-num" data-field="variacao">Variação</th><th data-field="nota">Nota</th></tr></thead><tbody data-draw="evo_tb"></tbody></table></div>
+</section>
+<section class="fv-sec" id="opcao" hidden>
+<h2>Opção de compra</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="opcao_titulo" data-source="notas" data-field="texto" data-where="id=opcao_titulo">—</b><br><span data-draw="nota" data-note="opcao_desc" data-source="notas" data-field="texto" data-where="id=opcao_desc">—</span></p>
+<p class="fv-lead">O Anexo V do Contrato pede, somados os 25 anos, mais <b data-draw="val" data-source="opcao_total" data-field="dif" data-where="id=total" data-fmt="eur0">—</b> do que a tabela da proposta. Com as hipóteses do modelo, comprar a UPAC só cria valor a partir do ano <b data-draw="val" data-source="opcao_cria_valor" data-fmt="int">—</b>.</p>
+<div class="fv-grid2">
+<div class="fv-card" id="op-lines-card"><h3>Valor compensatório: Contrato vs proposta</h3><p class="fv-desc">A tracejado, a tabela da proposta (sem ano 25). A verde, o valor atual dos benefícios que a Fundação ainda receberia se comprasse a UPAC.</p><div class="fv-chart" data-draw="op_lines" data-source="opcao"></div></div>
+<div class="fv-card" id="op-bar-card"><h3>Comprar a UPAC compensa?</h3><p class="fv-desc">Valor atual dos benefícios restantes menos o preço de opção do Anexo V. A opção só existe a partir do ano 5.</p><div class="fv-chart" data-draw="op_bar" data-source="opcao"></div></div>
+</div>
+<div class="fv-twrap fv-wide"><table class="fv-table" data-source="opcao" data-row-key="ano"><thead><tr><th class="fv-num" data-field="ano">Ano</th><th class="fv-num" data-field="anexo_comp">Anexo V — valor compensatório (€)</th><th class="fv-num" data-field="anexo_opcao">Anexo V — valor de opção de compra (€)</th><th class="fv-num" data-field="prop_comp">Proposta V2 — valor compensatório (€)</th><th class="fv-num" data-field="prop_opcao">Proposta V2 — valor de opção de compra (€)</th><th class="fv-num" data-field="dif">Diferença compensatório Contrato − Proposta (€)</th><th class="fv-num" data-field="dif_pct">Diferença (%)</th><th class="fv-num" data-field="beneficio">Benefício incremental anual se a UPAC for comprada (€)</th><th class="fv-num" data-field="va_benef">Valor atual no ano n dos benefícios anos n+1…25 (€)</th><th class="fv-num" data-field="va_menos_preco">Valor atual − preço de opção (€)</th><th data-field="leitura">Leitura</th></tr></thead><tbody data-draw="op_tb"></tbody></table></div>
+<p class="fv-desc" data-draw="nota" data-note="opcao_nota" data-source="notas" data-field="texto" data-where="id=opcao_nota">—</p>
+</section>
+<section class="fv-sec" id="contrato" hidden>
+<h2>Análise do contrato</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="contrato_titulo" data-source="notas" data-field="texto" data-where="id=contrato_titulo">—</b><br><span data-draw="nota" data-note="contrato_desc" data-source="notas" data-field="texto" data-where="id=contrato_desc">—</span></p>
+<p class="fv-lead"><b data-draw="val" data-source="contrato_nivel" data-field="n" data-where="nivel=Total" data-fmt="int">—</b> cláusulas analisadas: <b data-draw="val" data-source="contrato_nivel" data-field="n" data-where="nivel=Alto" data-fmt="int">—</b> de risco alto, <b data-draw="val" data-source="contrato_nivel" data-field="n" data-where="nivel=M%C3%A9dio" data-fmt="int">—</b> de risco médio e <b data-draw="val" data-source="contrato_nivel" data-field="n" data-where="nivel=Baixo" data-fmt="int">—</b> de risco baixo para a Fundação.</p>
+<div class="fv-card" id="ct-chart-card"><h3>Cláusulas por nível de risco</h3><div class="fv-chart-s" data-draw="ct_chart" data-source="contrato_nivel"></div></div>
+<div class="fv-ctrl"><label>Nível de risco <select class="dash-select" data-draw="ct_nivel" aria-label="Filtrar por nível de risco" data-source="contrato"></select></label></div>
+<div class="fv-twrap"><table class="fv-table" data-source="contrato" data-row-key="n"><thead><tr><th class="fv-num" data-field="n">N.º</th><th data-field="clausula">Cláusula</th><th data-field="tema">Tema</th><th data-field="estabelece">O que estabelece</th><th data-field="risco">Risco / impacto para a Fundação</th><th data-field="nivel">Nível</th><th data-field="recomendacao">Recomendação de negociação</th></tr></thead><tbody data-draw="ct_tb"></tbody></table></div>
+</section>
+<section class="fv-sec" id="diligencia" hidden>
+<h2>Diligência</h2>
+<p class="fv-desc" data-draw="nota" data-note="diligencia_titulo" data-source="notas" data-field="texto" data-where="id=diligencia_titulo">—</p>
+<p class="fv-lead"><b data-draw="val" data-source="dil_por_crit" data-field="n" data-where="criticidade=Total" data-fmt="int">—</b> verificações a fechar antes da assinatura, das quais <b data-draw="val" data-source="dil_por_crit" data-field="n" data-where="criticidade=Cr%C3%ADtica" data-fmt="int">—</b> críticas, <b data-draw="val" data-source="dil_por_crit" data-field="n" data-where="criticidade=Alta" data-fmt="int">—</b> de criticidade alta e <b data-draw="val" data-source="dil_por_crit" data-field="n" data-where="criticidade=M%C3%A9dia" data-fmt="int">—</b> média.</p>
+<div class="fv-card" id="dil-chart-card"><h3>Verificações por área e criticidade</h3><div class="fv-chart-s" data-draw="dil_chart" data-source="dil_contagem"></div></div>
+<div class="fv-ctrl"><label>Criticidade <select class="dash-select" data-draw="dil_crit" aria-label="Filtrar por criticidade" data-source="diligencia"></select></label>
+<label>Área <select class="dash-select" data-draw="dil_area" aria-label="Filtrar por área" data-source="diligencia"></select></label></div>
+<div class="fv-twrap"><table class="fv-table" data-source="diligencia" data-row-key="n"><thead><tr><th class="fv-num" data-field="n">N.º</th><th data-field="area">Área</th><th data-field="verificacao">Verificação / documento</th><th data-field="responsavel">Responsável sugerido</th><th data-field="criticidade">Criticidade</th><th data-field="criterio">Critério de aceitação / evidência</th></tr></thead><tbody data-draw="dil_tb"></tbody></table></div>
+</section>
+<section class="fv-sec" id="anual" hidden>
+<h2>Tabela do projeto FV a 25 anos</h2>
+<p class="fv-desc"><b data-draw="nota" data-note="anual_titulo" data-source="notas" data-field="texto" data-where="id=anual_titulo">—</b><br><span data-draw="nota" data-note="anual_desc" data-source="notas" data-field="texto" data-where="id=anual_desc">—</span></p>
+<div class="fv-minis" data-draw="an_ind" data-source="anual_total"></div>
+<div class="fv-grid2">
+<div class="fv-card" id="an-poup-card"><h3>Poupança anual da Fundação</h3><p class="fv-desc">Autoconsumo e energia da comunidade.</p><div class="fv-chart" data-draw="an_poup" data-source="anual"></div></div>
+<div class="fv-card" id="an-energia-card"><h3>Fluxos de energia por ano</h3><p class="fv-desc">O excedente (tracejado) é energia produzida e cedida; o consumo da rede é energia comprada. Não se somam.</p><div class="fv-chart" data-draw="an_energia" data-source="anual"></div></div>
+<div class="fv-card" id="an-tar-card"><h3>Tarifas por ano</h3><p class="fv-desc">Greenvolt e comunidade +1%/ano; rede +3%/ano.</p><div class="fv-chart" data-draw="an_tar" data-source="anual"></div></div>
+</div>
+<h3>Tabela anual</h3>
+<div class="fv-twrap fv-wide"><table class="fv-table" data-source="anual" data-row-key="ano"><thead><tr><th class="fv-num" data-field="ano">Ano</th><th class="fv-num" data-field="tar_gv">Tarifa Greenvolt (€/kWh)</th><th class="fv-num" data-field="autoconsumo">Autoconsumo UPAC (kWh)</th><th class="fv-num" data-field="poup_aut">Poupança autoconsumo (€)</th><th class="fv-num" data-field="tar_com">Tarifa comunidade (€/kWh)</th><th class="fv-num" data-field="comunidade">Energia comunidade (kWh)</th><th class="fv-num" data-field="poup_com">Poupança comunidade (€)</th><th class="fv-num" data-field="tar_rede">Tarifa rede (€/kWh)</th><th class="fv-num" data-field="rede">Consumo da rede (kWh)</th><th class="fv-num" data-field="producao">Produção FV (kWh)</th><th class="fv-num" data-field="excedente">Excedente cedido (kWh)</th><th class="fv-num" data-field="poup_total">Poupança total (€)</th><th class="fv-num" data-field="poup_acum">Poupança acumulada (€)</th></tr></thead><tbody data-draw="an_tb"></tbody></table></div>
+<h3>Totais a 25 anos</h3>
+<div class="fv-twrap fv-wide"><table class="fv-table" data-source="anual_total" data-row-key="ano"><thead><tr><th class="fv-num" data-field="ano">Linha</th><th class="fv-num" data-field="tar_gv">Tarifa Greenvolt (€/kWh)</th><th class="fv-num" data-field="autoconsumo">Autoconsumo UPAC (kWh)</th><th class="fv-num" data-field="poup_aut">Poupança autoconsumo (€)</th><th class="fv-num" data-field="tar_com">Tarifa comunidade (€/kWh)</th><th class="fv-num" data-field="comunidade">Energia comunidade (kWh)</th><th class="fv-num" data-field="poup_com">Poupança comunidade (€)</th><th class="fv-num" data-field="tar_rede">Tarifa rede (€/kWh)</th><th class="fv-num" data-field="rede">Consumo da rede (kWh)</th><th class="fv-num" data-field="producao">Produção FV (kWh)</th><th class="fv-num" data-field="excedente">Excedente cedido (kWh)</th><th class="fv-num" data-field="poup_total">Poupança total (€)</th><th class="fv-num" data-field="poup_acum">Poupança acumulada (€)</th></tr></thead><tbody data-draw="an_tot_tb"></tbody></table></div>
+</section>
+</div>
+
+<script src="../comum/core.js"></script>
+<script src="charts.js"></script>
+<script src="../comum/tema.js"></script>
+</body>
+</html>
+

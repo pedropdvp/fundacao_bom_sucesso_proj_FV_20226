@@ -1,0 +1,34 @@
+/* V03: mind map, two-donut layout, indented list items */
+.fv-ind { padding-left: 1.4em; }
+.fv-cover-txt .fv-p { font-weight: var(--cds-font-weight-medium); }
+.fv-cover-txt { gap: 4px; }
+.fv-btn-alt { background: transparent; color: var(--color-fg); }
+.fv-chap-mm { border-color: var(--color-fg-muted); }
+.fv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--cds-gap-lg); }
+.fv-mini-h { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); margin-bottom: 6px; }
+.fv-mm { padding: var(--cds-pad-lg); }
+.fv-mm-ctrl { justify-content: flex-start; }
+.fv-mm-ctrl .fv-tema[aria-pressed="true"] { color: var(--color-fg); border-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.fv-mm-box { background: #000; border-radius: var(--cds-radius); max-height: 80vh; overflow: auto; }
+.fv-mm-img { display: block; width: 100%; height: auto; }
+.fv-mm-box.is-zoom .fv-mm-full { width: auto; max-width: none; }
+.fv-mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--cds-gap-md); }
+.fv-mm-ramo { display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--mm-c, var(--color-fg)); }
+.fv-mm-ramo h3 { margin: 0 0 4px; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.fv-mm-g { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin-top: 6px; }
+.fv-mm-items { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+.fv-mm-items li { text-align: start; }
+.fv-mm-link { margin-top: auto; padding-top: 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; }
+@media print { .fv-mm-box { max-height: none; overflow: visible; } .fv-mm-ctrl { display: none !important; } }
+/* Anexos E, F e G: bibliografia, fontes oficiais e glossário */
+.fv-tit { font-weight: 600; margin-bottom: .2em; }
+.fv-url { margin: 0 0 .15em; overflow-wrap: anywhere; font-size: .92em; }
+#anexoe .fv-note, #anexof .fv-note { padding-left: 1.4em; margin-bottom: .9em; }
+.fv-gloss .fv-tit { margin-top: .9em; }
+.fv-gloss .fv-ind { margin-top: 0; }
+/* ===== Títulos com a fonte do apple.com (SF Pro Display; fora de dispositivos Apple cai para Helvetica Neue/Arial) ===== */
+.fv h1, .fv h2, .fv h3, .fv h4, .fv h5, .fv-head h1, .fv-sec-t, .fv-cover-t, .fv-card h3, .fv-chap-t, .fv-callout-h {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600; letter-spacing: -0.015em; font-feature-settings: "kern";
+}
+.fv-head h1, .fv-cover-t { letter-spacing: -0.022em; line-height: 1.1; }
